@@ -1,22 +1,13 @@
 WEBVTT
 
-1
-00:00:01.001 --> 00:00:02.704
-Explore a fictional browser-only access-control model.
+00:00.000 --> 00:03.000
+Open the real CyberSpace practice studio.
 
-2
-00:00:02.704 --> 00:00:05.529
-Another user receives 403 without the note contents.
+00:03.000 --> 00:07.000
+Switch identities: denied requests reveal no private note.
 
-3
-00:00:05.529 --> 00:00:10.131
-A guest receives 401.
+00:07.000 --> 00:11.000
+Change DNS conditions and inspect the first failed connection layer.
 
-4
-00:00:10.131 --> 00:00:15.373
-Compare real SHA-256 digests of the bundled training fixture.
-
-5
-00:00:15.373 --> 00:00:17.100
-Changing the bytes changes the digest.
-
+00:11.000 --> 00:18.000
+Edit the fictional fixture and compare its real SHA-256 digest.
