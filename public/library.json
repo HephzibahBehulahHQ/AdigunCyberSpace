@@ -20,11 +20,11 @@
   },
   {
     "id": "csf",
-    "title": "NIST Cybersecurity Framework",
+    "title": "NIST OSCAL: structured security controls",
     "topic": "Governance",
-    "kind": "Official current reference",
-    "description": "Connect evidence, asset knowledge, protection, detection and response to an organised risk-management framework.",
-    "url": "https://www.nist.gov/cyberframework"
+    "kind": "Official NIST reference",
+    "description": "Explore how security control catalogues, implementation and assessment information can be represented as structured data. This is a reference for organising evidence, not an automated compliance verdict.",
+    "url": "https://github.com/usnistgov/OSCAL"
   },
   {
     "id": "owasp",
@@ -32,7 +32,7 @@
     "topic": "Web security",
     "kind": "OWASP official reference",
     "description": "Compare the access-control lab with deny-by-default rules, ownership checks and permission validation on every request.",
-    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Authorization_Cheat_Sheet.md"
   },
   {
     "id": "dns",
