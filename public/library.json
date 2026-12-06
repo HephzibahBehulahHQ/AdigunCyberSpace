@@ -1,0 +1,53 @@
+[
+  {
+    "id": "linux",
+    "title": "Introduction to Linux",
+    "topic": "Linux",
+    "kind": "PDF \u00b7 223 pages",
+    "description": "Machtelt Garrels\u2019 practical guide: files, permissions, processes, networking and shell work. Historical edition; use a disposable learning environment and check current distribution documentation.",
+    "url": "resources/introduction-to-linux.pdf",
+    "source": "https://tldp.org/LDP/intro-linux/html/",
+    "licence": "Redistribution permitted under the author\u2019s BSD-style notice; full notice and disclaimer retained.",
+    "notice": "resources/NOTICE-linux.txt"
+  },
+  {
+    "id": "python",
+    "title": "Automate the Boring Stuff with Python",
+    "topic": "Programming",
+    "kind": "Official author edition",
+    "description": "Read the author\u2019s web edition and practise file handling, regular expressions and automation. The repository PDF is not redistributed because its noncommercial terms are not cleared for this commercial-branded site.",
+    "url": "https://automatetheboringstuff.com/"
+  },
+  {
+    "id": "csf",
+    "title": "NIST Cybersecurity Framework",
+    "topic": "Governance",
+    "kind": "Official current reference",
+    "description": "Connect evidence, asset knowledge, protection, detection and response to an organised risk-management framework.",
+    "url": "https://www.nist.gov/cyberframework"
+  },
+  {
+    "id": "owasp",
+    "title": "Access-control design",
+    "topic": "Web security",
+    "kind": "OWASP official reference",
+    "description": "Compare the access-control lab with deny-by-default rules, ownership checks and permission validation on every request.",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+  },
+  {
+    "id": "dns",
+    "title": "How DNS is organised",
+    "topic": "Networking",
+    "kind": "RFC 1034",
+    "description": "Follow the concepts behind names, resolvers and authoritative answers, then test the connection lab\u2019s DNS failure.",
+    "url": "https://www.rfc-editor.org/rfc/rfc1034"
+  },
+  {
+    "id": "gobuster",
+    "title": "Gobuster: upstream documentation",
+    "topic": "Web security",
+    "kind": "Official source documentation",
+    "description": "Read the real upstream project\u2019s usage and scope. No scanner runs in this browser; use tools only in an explicitly authorised local lab.",
+    "url": "https://github.com/OJ/gobuster"
+  }
+]

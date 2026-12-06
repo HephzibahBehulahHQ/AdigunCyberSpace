@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-export const PUBLIC_FILES=['public/index.html','public/style.css','public/app.js','public/model.mjs','.well-known/hb-product.json'];
+export const PUBLIC_FILES=['public/index.html','public/style.css','public/app.js','public/model.mjs','public/library.json','public/resources/introduction-to-linux.pdf','public/resources/NOTICE-linux.txt','public/media/cyberspace-walkthrough.mp4','public/media/cyberspace-walkthrough.jpg','public/media/cyberspace-walkthrough.en.vtt','.well-known/hb-product.json'];
 export async function buildPublic(root,out){
  root=path.resolve(root);out=path.resolve(out);if(out===root||out===path.dirname(root)||out.startsWith(root+path.sep)&&out!==path.join(root,'dist-public'))throw Error('Use dist-public or a separate build directory');
  let entries=[];try{entries=await fs.readdir(out);}catch(error){if(error.code!=='ENOENT')throw error;}

@@ -97,3 +97,7 @@ Descriptions are intended to reflect the supplied portfolio information. Do not 
 - The 50+ browser tools now expose an official documentation/project link beside every tool.
 - Tool execution remains simulated in GitHub Pages; real security testing belongs in an authorized local lab such as Kali/WSL2.
 - Interactive hover states, tool filtering, documentation links and arcade controls are included.
+
+## Reviewed resource library
+
+The public library includes an unmodified Introduction to Linux PDF by Machtelt Garrels, whose embedded BSD-style redistribution notice and disclaimer are retained in the PDF and `public/resources/NOTICE-linux.txt`. This historical edition is labelled. Other archive PDFs are not published under a blanket repository licence; verified official references are supplied selectively. The build remains an exact file allowlist. The own-product video is a genuine browser capture of the live synthetic labs, not remote security activity.
