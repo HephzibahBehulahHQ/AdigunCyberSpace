@@ -9,6 +9,10 @@ export async function buildPublic(root,out){
  let entries=[];try{entries=await fs.readdir(out);}catch(error){if(error.code!=='ENOENT')throw error;}
  if(entries.length&&!entries.includes('.cyberspace-public-build'))throw Error('Refusing to overwrite an unowned directory');
  const records=[];for(const relative of PUBLIC_FILES){const source=path.join(root,relative);if(!(await fs.lstat(source)).isFile())throw Error('Public input must be a regular file');const bytes=await fs.readFile(source);records.push({name:relative.startsWith('public/')?relative.slice(7):relative,bytes});}
+ // Content-address every executable dependency before hashing the entry module.
+ const digest=name=>createHash('sha256').update(records.find(x=>x.name===name).bytes).digest('hex').slice(0,16);
+ const module=records.find(x=>x.name==='app.js');module.bytes=Buffer.from(module.bytes.toString().replace("'./model.mjs'","'./model.mjs?v="+digest('model.mjs')+"'").replace("fetch('library.json')","fetch('library.json?v="+digest('library.json')+"')"));
+ const html=records.find(x=>x.name==='index.html');html.bytes=Buffer.from(html.bytes.toString().replace('href="style.css"','href="style.css?v='+digest('style.css')+'"').replace('src="app.js"','src="app.js?v='+digest('app.js')+'"'));
  const product=JSON.parse(records.find(x=>x.name==='.well-known/hb-product.json').bytes);if(product.name!=='AdigunCyberSpace'||product.url!=='https://adiguncyberspace.hephzibahbehulah.com/'||!['published','unlisted'].includes(product.status))throw Error('Unexpected public product identity');
  await fs.rm(out,{recursive:true,force:true});await fs.mkdir(out,{recursive:true});await fs.writeFile(path.join(out,'.cyberspace-public-build'),'Owned generated public lab build\n');
  const hashes={};for(const record of records){const target=path.join(out,record.name);await fs.mkdir(path.dirname(target),{recursive:true});await fs.writeFile(target,record.bytes);hashes[record.name]=createHash('sha256').update(record.bytes).digest('hex');}
