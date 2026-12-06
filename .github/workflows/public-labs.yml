@@ -1,0 +1,50 @@
+name: Deploy AdigunCyberSpace public labs
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cyberspace-public-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /public/
+            /scripts/
+            /tests/
+            /.well-known/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate original browser labs and asset exclusions
+        run: |
+          node --check public/app.js
+          node --check public/model.mjs
+          node --test tests/*.test.mjs
+          node scripts/build-public.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-public
+          retention-days: 1
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment

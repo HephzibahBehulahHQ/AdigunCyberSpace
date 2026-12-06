@@ -1,4 +1,12 @@
-# Hephzibah Behulah — Cyber Systems Lab
+# AdigunCyberSpace
+
+The reviewed public build is `public/`: four original browser practice labs for evidence, access control, network layers and SHA-256 integrity, plus a bundled-fixture terminal. `node scripts/build-public.mjs` copies only the five explicitly named inputs; legacy root files, PDFs, downloaded references and nested applications are excluded. All examples are fictional. No scans, shell commands or evidence uploads are connected. Structured courses remain in the separate Cyber Learning product.
+
+Run `node --test tests/*.test.mjs` for deterministic models and publication-exclusion checks. The Actions publisher deploys only `dist-public`; Pages must already use GitHub Actions. Product metadata stays unlisted until the canonical hostname is verified.
+
+The material below documents the earlier source tree and is not included in the allowlisted public build. Its presence does not establish redistribution permission or current public availability.
+
+## Earlier Systems Lab source
 
 A static GitHub Pages portfolio presented as an interactive Cyber Systems Lab: a connected map, browser-safe terminal, mission control, engineering DNA view, cyber range and learning arcade.
 
