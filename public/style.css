@@ -19,3 +19,13 @@ body:has(.company-links[open]) .intro{display:none}body:has(.company-links[open]
 @media(max-height:450px){.landing-bench>.eyebrow,.landing-bench .preview-explanation{display:none}.landing-bench h2{font-size:20px;line-height:1.15}.landing-bench pre{margin:5px 0}.landing-bench .open-studio{margin:0}}
 @media(max-height:450px){body:has(.company-links[open]) .landing-bench{padding:6px}body:has(.company-links[open]) .landing-bench h2{display:none}body:has(.company-links[open]) .landing-bench pre{font-size:10px;line-height:1.2;padding:5px;margin:3px 0}}
 @media(max-height:450px){body:has(.company-links[open]) .landing-bench{padding:3px}body:has(.company-links[open]) .landing-bench .open-studio{min-height:25px;padding:2px 6px}}
+
+#language{font:12px system-ui;min-height:32px;padding:4px;max-width:60px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px}
+.command-search{margin-bottom:8px;font-size:12px;max-height:30dvh;overflow:auto}
+.command-search summary{cursor:pointer;min-height:30px}
+.command-search label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.command-search input{font-size:12px;min-width:0;padding:7px}
+#command-results{display:flex;gap:5px;flex-wrap:wrap}
+#command-results button{font-size:11px;padding:6px}
+.home-mode .command-search{display:none}
+@media(max-width:600px){header #language{max-width:48px;min-height:28px;font-size:11px}.studio-mode .command-search{margin:0}.studio-mode aside:has(.command-search[open]){max-height:40dvh;overflow:auto}}
