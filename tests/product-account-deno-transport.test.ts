@@ -8,10 +8,10 @@ Deno.test('actual Deno HTTP preserves exact CORS, opaque lease updates and no br
  const env={SUPABASE_URL:'https://fqcbfnktdvqojyezxeis.supabase.co',SUPABASE_PUBLISHABLE_KEY:'explicit-fixture-public',ACCOUNT_SECRET:'a'.repeat(72),ACCOUNT_RPC_PROOF:'b'.repeat(72),ACCOUNT_LIMITER:{limit:async()=>({success:true})},GUEST_TRIALS:{
   async claim(key:string){if(!leases.has(key))leases.set(key,{startedAt:now,expiresAt:now+240000});return {...leases.get(key),serverNow:now};},
   async read(key:string){return leases.has(key)?{...leases.get(key),serverNow:now}:null;}}};
- // TEST ONLY: loopback URL is reconstructed explicitly as public fqcb. This does not prove hosted gateway normalization.
+ // Exercise the runtime's actual loopback Request.url directly. Its origin is
+ // routing context; it is never substituted for the fixed outbound provider.
  const handler=createEdgeAccountHandler({core,env});
- const localAdapter=(request:Request)=>handler(new Request('https://fqcbfnktdvqojyezxeis.supabase.co'+new URL(request.url).pathname,request));
- const controller=new AbortController();const server=Deno.serve({hostname:'127.0.0.1',port:0,onListen:()=>{},signal:controller.signal},localAdapter);
+ const controller=new AbortController();const server=Deno.serve({hostname:'127.0.0.1',port:0,onListen:()=>{},signal:controller.signal},handler);
  const endpoint='http://127.0.0.1:'+(server.addr as Deno.NetAddr).port+'/functions/v1/adiguncyberspace-accounts';
  try{
   const preflight=await fetch(endpoint,{method:'OPTIONS',headers:{Origin:PRODUCT_ORIGIN,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'}});
@@ -21,5 +21,9 @@ Deno.test('actual Deno HTTP preserves exact CORS, opaque lease updates and no br
   check(first.response.status===200,'Deno getSetCookie/core adaptation must succeed, not503');check(!first.response.headers.has('Set-Cookie'),'No browser Set-Cookie');check(first.data.expiresAt-first.data.startedAt===240000,'Exact immutable deadline');check(typeof first.data.ticketUpdates?.trial==='string','Actual encrypted trial ticket returned');
   const replay=await post({step:'guest',tickets:{trial:first.data.ticketUpdates.trial}});check(replay.data.expiresAt===first.data.expiresAt,'Ticket replay must preserve deadline');check(leases.size===1,'One first-entry ledger record');
   const denied=await post({step:'guest'},'https://adigundrawsheet.hephzibahbehulah.com');check(denied.response.status===403,'Other product Origin denied');check(!denied.response.headers.has('Access-Control-Allow-Origin'),'No CORS grant to other product');
+  for(const url of [endpoint+'?redirect=forbidden',endpoint.replace('adiguncyberspace-accounts','adigunmachinelearning-accounts')]){
+   const refused=await fetch(url,{method:'OPTIONS',headers:{Origin:PRODUCT_ORIGIN,'Access-Control-Request-Method':'POST'}});check(refused.status===404,'Query and other product route remain denied');await refused.body?.cancel();
+  }
+  check(leases.size===1,'Rejected routes cannot create another guest ledger entry');
  }finally{controller.abort();await server.finished.catch(()=>{});}
 });
