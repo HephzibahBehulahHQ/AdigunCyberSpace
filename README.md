@@ -101,3 +101,9 @@ Descriptions are intended to reflect the supplied portfolio information. Do not 
 ## Reviewed resource library
 
 The public library includes an unmodified Introduction to Linux PDF by Machtelt Garrels, whose embedded BSD-style redistribution notice and disclaimer are retained in the PDF and `public/resources/NOTICE-linux.txt`. This historical edition is labelled. Other archive PDFs are not published under a blanket repository licence; verified official references are supplied selectively. The build remains an exact file allowlist. The own-product video is a genuine browser capture of the live synthetic labs, not remote security activity.
+
+## Common interface languages
+
+English (`en`), German (`de`), Yoruba (`yo`) and Nigerian Pidgin (`pcm`) translate common landing and native Studio operating labels and meaningful native search. Selection persists across navigation and reload; the original theme preference remains functional. Fictional fixture bytes, protocol responses, bundled terminal command grammar and authored reference publications retain their source text. Translations have not received independent human review. Original models, native layouts, reviewed PDF/resources and genuine current films remain unchanged.
+
+The online account/session/server-trial gate remains **OPEN**: this static Pages product has no configured independent authentication backend. Fixture request identities teach access decisions locally; they are not actual online accounts. No fake login, local trial timer, remote AI or new service is introduced.
