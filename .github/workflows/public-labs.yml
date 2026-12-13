@@ -20,6 +20,7 @@ jobs:
             /public/
             /scripts/
             /tests/
+            /supabase/
             /.well-known/
       - uses: actions/setup-node@v4
         with:
