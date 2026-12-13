@@ -14,11 +14,11 @@ test('hardened core, opaque transport and unchanged SQL preserve exact reviewed 
  for(const [path,expected]of [
  ['supabase/functions/adiguncyberspace-accounts/account-core.mjs','d99ad61da97c5b23fd01f82d1794c9f2579f2cc646f38748af926ae2c4bbd337'],
  ['supabase/functions/adiguncyberspace-accounts/edge-transport.mjs','784f52663722e40975b7bca2ec50ce1f3544d065b64963c8ed6647dc4c1d5d37'],
- ['supabase/migrations/REVIEW_PENDING_adiguncyberspace_product_accounts.sql','6c863141501c058011fe27245e71e43337a1a0dadc7b18bdf6855bcea7993f2c']])
+ ['supabase/migrations/20261213000200_adiguncyberspace_product_accounts.sql','6c863141501c058011fe27245e71e43337a1a0dadc7b18bdf6855bcea7993f2c']])
   assert.equal(hash((await read(path)).replaceAll('adiguncyberspace','adigunoscilloscope')),expected);
 });
 test('migration has only seven exact CyberSpace public RPCs and private ACL/immutable first-entry API boundaries',async()=>{
- const sql=await read('supabase/migrations/REVIEW_PENDING_adiguncyberspace_product_accounts.sql');
+ const sql=await read('supabase/migrations/20261213000200_adiguncyberspace_product_accounts.sql');
  const names=[...sql.matchAll(/create(?: or replace)? function public\.([a-z_]+)\(/g)].map(x=>x[1]);
  assert.deepEqual([...new Set(names)].sort(),['account_rate_limit','activate_product_account','check_product_password','guest_trial_status','has_verified_product_session','reset_product_password','verify_product_session'].map(s=>'adiguncyberspace_'+s).sort());
  assert.doesNotMatch(sql,/(?:create|alter|drop)\s+(?:schema|table|function)\s+(?:auth|extensions|adigunsps|adigunoscilloscope_private|adiguncabinlighting_private)[.\s]/i);
