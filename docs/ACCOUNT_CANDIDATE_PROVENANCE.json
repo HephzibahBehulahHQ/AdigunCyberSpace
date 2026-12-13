@@ -6,7 +6,7 @@
     "migrations/20261207000100_adigunoscilloscope_product_accounts.sql": "6c863141501c058011fe27245e71e43337a1a0dadc7b18bdf6855bcea7993f2c"
   },
   "adaptation": "Independent source copies; namespace/origin/cookie/crypto/RPC/proof names changed to CyberSpace; provider/config pinned fqcb. Existing OTP/product credential proof contract retained, no new password design.",
-  "migrationVersion": "REVIEW_PENDING filename intentionally non-installable by migration runner until history review.",
+  "migrationVersion": "20261213000200",
   "frontendActivation": false,
   "deploymentOrInstallation": false,
   "hardening": {
@@ -25,5 +25,17 @@
       "sha256": "e5e42d90cfec61abcde5e67abf0c32a306593a7bcb31a2ca63735a970dd037d5",
       "ownExtra": "all reply fields/object guards plus authenticated/noJWT denial"
     }
+  },
+  "migrationVersionReview": {
+    "base": "1772f58122a3f36c5b5b719b4f4f0fd4adb6bafe",
+    "status": "version-finalized source; actual install and frontend activation remain disabled",
+    "sqlBytesUnchanged": true,
+    "migrationSHA256": "bc075f160ca8d87308d55f4bfa46a0691135a9b4f6cb1e469a3258b03e3d126c",
+    "newImmutableProductCommitRequired": true,
+    "providerAccess": "read-only metadata inspection only; no install or history reservation",
+    "frontendActivation": false,
+    "readonlyPreflightRun": 49090525795,
+    "readonlyPreflightJob": 151005754035,
+    "selectedVersionAbsentAtInspection": true
   }
 }
