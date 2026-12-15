@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -u
+REPO="${HOME}/AdigunCyberSpace"
+APP_DIR="$REPO/learning-source"
+if [[ ! -d "$REPO" ]]; then
+  echo "[ADIGUN LAUNCH] Repository not found: $REPO"
+  exit 2
+fi
+cd "$APP_DIR" || exit 2
+# Scripts are invoked with Bash; changing tracked permission bits dirties the checkout.
+if [[ ! -f "$APP_DIR/pentest-menu.sh" ]]; then
+  echo "[ADIGUN LAUNCH] Main menu not found."
+  exit 3
+fi
+echo "[ADIGUN LAUNCH] Starting Pentesting App..."
+exec bash "$APP_DIR/pentest-menu.sh"
