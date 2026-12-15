@@ -1,14 +1,14 @@
 {
-  "digest": "09ef59cb460bb1bb",
+  "digest": "83a512f8dc068693",
   "sha256": {
     "app.js": "75ac45519b58ab6f4ba441e4bd45f933224f3d47a5a001c740b9eabd855c7b4b",
-    "data.json": "8445d6cab3fda9ba013d2b548ffdc923fff4ecfa16d1deb4273ed9bb95123aeb",
-    "embed-bridge.js": "fe085caa24bcde8a6690d701e8558995801bb190d4993821e7690dd8eb19d1ce",
+    "data.json": "57f119e7c06eddd316ed74b674e4d839dcc7102ac6fd83590dbe0076cdd3765b",
+    "embed-bridge.js": "e8f3108c4a1bed9ea67022bcf0725230ea8f346a632e088d6ffc1fbb98ad6124",
     "guided-learning.js": "b93dc0d2cb8b97db7e214a2c71280465c411b4cc32a9ea99eef3e069ee919828",
     "icon-192.png": "6ea671797e4939a905184ebd72a0337f54c167e407f7e69c5b2ccbf3fe83a555",
     "icon-512.png": "3a362acec31523fff927f2260d9287429759e760cfb6278eff14df590c3cc93e",
     "icon.svg": "adcd5a63086f0527b3d8f1296c229e94f7014d8b2b4b9075886690e45f68b6c3",
-    "index.html": "fe2cadb4aad5ce7a1e7bc8af7f496218480fc17c8ffe3b2d6a5a99f72c03b548",
+    "index.html": "3f6ce620b0ef52c82f7268efedd813e5d0bf73ec83fdeedd95c3d9558610b5a5",
     "manifest.webmanifest": "c86d8d3b1b0107d6e3a2a8cf28aca9b8820d9a97a0edd27afc8f4071f0561352",
     "network_lab.py": "d3c8e47c4c2166a4e8634597970302b81eb0dd0bf5736b06bcc2311b798d3d64",
     "python-engine.js": "4f72f5f3530959d9674b5800888e0f4096412f974c3b8be719d9d22f3d1a9c5f",
@@ -27,6 +27,6 @@
     "style.css": "903cf02ad9a072ff5b6c50a2911cdbd42db0bcb888b8b8181c50817bcd561f21",
     "workbench.css": "1d357610cac61d8ef6df9988fec9f91cc492eb9c078fe95564e644772804b866",
     "workbench.js": "d03274d605aac4872182172ae412fbfeedc836946b184a844cba6321bc20dd7b",
-    "sw.js": "e01ddebe76154043009eb97f26414c5b45e8d972f7b2bbb3cdd03e14c9186061"
+    "sw.js": "19681aeb3b27383df650c63ac72d8c68ac37942bf1296939ff0f31278f4d7b20"
   }
 }
