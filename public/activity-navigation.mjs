@@ -1,0 +1,6 @@
+export const STUDIO_VIEWS=Object.freeze(['academy','learn','labs','quiz','games','library','tools','workspace','cases','network-plc','scenarios','guided','soc','systems','web-security','dfir','home-lab']);
+const legacyActivities=Object.freeze({web:'access-bench',logs:'evidence-log',integrity:'integrity-bench',terminal:'fixture-terminal',network:'network'});
+const legacyViews=Object.freeze({learn:'learn',paths:'learn',game:'games',progress:'workspace',resources:'library',cases:'cases',quiz:'quiz',labs:'labs',studio:'academy'});
+export function activityURL(view,id=null){if(!STUDIO_VIEWS.includes(view))throw Error('Unknown Studio view');return '#studio/'+view+(typeof id==='string'&&id.length>0&&id.length<=200?'/'+encodeURIComponent(id):'')}
+export function parseStudioLocation(hash){const parts=String(hash).replace(/^#/,'').split('/');if(parts[0]!=='studio'||!STUDIO_VIEWS.includes(parts[1]))return {view:'academy',id:null};let id=null;try{const decoded=decodeURIComponent(parts.slice(2).join('/'));if(decoded.length>0&&decoded.length<=200)id=decoded}catch{}return {view:parts[1],id}}
+export function legacyActivityURL(hash){const key=String(hash).replace(/^#/,'');if(Object.hasOwn(legacyActivities,key))return activityURL('labs',legacyActivities[key]);if(Object.hasOwn(legacyViews,key))return activityURL(legacyViews[key]);return null}
