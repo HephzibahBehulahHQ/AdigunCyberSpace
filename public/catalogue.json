@@ -2263,6 +2263,366 @@
       ],
       "answer": "Owner can read and write; group and others have no permissions",
       "explanation": "In octal permissions, 6 is read plus write and 0 grants no permissions to the corresponding class."
+    },
+    {
+      "id": "security-extension-001",
+      "topic": "SOC",
+      "difficulty": "beginner",
+      "prompt": "A denied authentication event is recorded. What does it establish?",
+      "options": [
+        "The named user is definitely an attacker",
+        "The recorded request was denied",
+        "The host is safe",
+        "All later requests failed"
+      ],
+      "answer": "The recorded request was denied",
+      "explanation": "An outcome is an observation; identity, intent and later events require their own evidence.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-002",
+      "topic": "SOC",
+      "difficulty": "beginner",
+      "prompt": "Several copied posts cite one unsigned incident claim. How many independent original sources does this establish?",
+      "options": [
+        "Three independent sources",
+        "A confirmed incident",
+        "None has been established",
+        "A verified attribution"
+      ],
+      "answer": "None has been established",
+      "explanation": "Copies do not create independent corroboration.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-003",
+      "topic": "SOC",
+      "difficulty": "intermediate",
+      "prompt": "Which response best preserves a suspicious email for investigation?",
+      "options": [
+        "Forward only a screenshot",
+        "Delete the original after reading",
+        "Reply with credentials",
+        "Retain the original message and headers"
+      ],
+      "answer": "Retain the original message and headers",
+      "explanation": "Original headers and message bytes preserve more context than a screenshot.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-004",
+      "topic": "SOC",
+      "difficulty": "beginner",
+      "prompt": "What is the best first interpretation of a threshold alert?",
+      "options": [
+        "A condition met the configured rule",
+        "Malware is proven",
+        "An attacker identity is proven",
+        "The alert must be ignored"
+      ],
+      "answer": "A condition met the configured rule",
+      "explanation": "A rule match requires contextual investigation; it is not attribution.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-005",
+      "topic": "Networking",
+      "difficulty": "beginner",
+      "prompt": "What does first-match firewall evaluation mean?",
+      "options": [
+        "The last allow always wins",
+        "Stop at the earliest matching rule",
+        "Only rule names matter",
+        "Every rule must allow the flow"
+      ],
+      "answer": "Stop at the earliest matching rule",
+      "explanation": "Rule order is part of the stated policy model.",
+      "source": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    {
+      "id": "security-extension-006",
+      "topic": "Networking",
+      "difficulty": "intermediate",
+      "prompt": "A gateway serves its own status page but cannot reach its backend. Which conclusion is justified?",
+      "options": [
+        "The backend must be public",
+        "DNS must be healthy",
+        "Gateway availability and backend reachability differ",
+        "The firewall is unnecessary"
+      ],
+      "answer": "Gateway availability and backend reachability differ",
+      "explanation": "A local gateway response does not test its upstream path.",
+      "source": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    {
+      "id": "security-extension-007",
+      "topic": "Networking",
+      "difficulty": "beginner",
+      "prompt": "A DNS record age equals its TTL in the stated expiry model. What is its cache state?",
+      "options": [
+        "Permanently valid",
+        "Proof of malware",
+        "An authenticated TLS session",
+        "Expired"
+      ],
+      "answer": "Expired",
+      "explanation": "For the supplied rule age >= TTL, equality is expiry.",
+      "source": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    {
+      "id": "security-extension-008",
+      "topic": "Networking",
+      "difficulty": "beginner",
+      "prompt": "Why should a lab backend lack a published host port?",
+      "options": [
+        "Access can remain limited to authorised container peers",
+        "It makes application code trustworthy",
+        "It encrypts all packets",
+        "It guarantees no vulnerabilities"
+      ],
+      "answer": "Access can remain limited to authorised container peers",
+      "explanation": "Network exposure and application correctness are different properties.",
+      "source": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    {
+      "id": "security-extension-009",
+      "topic": "Web security",
+      "difficulty": "intermediate",
+      "prompt": "A user changes an object identifier in a URL. Which control protects private objects?",
+      "options": [
+        "A hidden button",
+        "Server-side object authorisation",
+        "A different page colour",
+        "A client-supplied owner field"
+      ],
+      "answer": "Server-side object authorisation",
+      "explanation": "Check the authenticated principal against the requested object on every relevant request.",
+      "source": "https://cheatsheetseries.owasp.org/"
+    },
+    {
+      "id": "security-extension-010",
+      "topic": "Web security",
+      "difficulty": "beginner",
+      "prompt": "A server has revoked a session whose timestamp is still in the future. What should the policy do?",
+      "options": [
+        "Accept it until the timestamp",
+        "Trust a local badge",
+        "Reject it",
+        "Delete the audit log"
+      ],
+      "answer": "Reject it",
+      "explanation": "Revocation is independent of the expiry deadline.",
+      "source": "https://cheatsheetseries.owasp.org/"
+    },
+    {
+      "id": "security-extension-011",
+      "topic": "Web security",
+      "difficulty": "beginner",
+      "prompt": "What does an HttpOnly cookie attribute restrict?",
+      "options": [
+        "Every cross-site request",
+        "All server attacks",
+        "All local malware",
+        "Script access to that cookie"
+      ],
+      "answer": "Script access to that cookie",
+      "explanation": "HttpOnly restricts script access; it does not replace CSRF and other controls.",
+      "source": "https://cheatsheetseries.owasp.org/"
+    },
+    {
+      "id": "security-extension-012",
+      "topic": "Web security",
+      "difficulty": "intermediate",
+      "prompt": "What is the purpose of validating a redirect destination?",
+      "options": [
+        "Prevent an unintended external redirect",
+        "Make every destination safe",
+        "Authenticate an unrelated host",
+        "Replace authorisation"
+      ],
+      "answer": "Prevent an unintended external redirect",
+      "explanation": "Restrict destinations to the intended policy rather than trusting arbitrary input.",
+      "source": "https://cheatsheetseries.owasp.org/"
+    },
+    {
+      "id": "security-extension-013",
+      "topic": "Forensics",
+      "difficulty": "beginner",
+      "prompt": "What does a complete matching SHA-256 comparison support?",
+      "options": [
+        "The content is true",
+        "Byte integrity under the comparison",
+        "The file is harmless",
+        "The author is identified"
+      ],
+      "answer": "Byte integrity under the comparison",
+      "explanation": "A digest comparison is not a content-safety or identity verdict.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-014",
+      "topic": "Forensics",
+      "difficulty": "beginner",
+      "prompt": "One custody transition lacks a recorded hash check. What should the report say?",
+      "options": [
+        "Invent a prior hash",
+        "Declare tampering proven",
+        "Document the missing observation",
+        "Overwrite the original"
+      ],
+      "answer": "Document the missing observation",
+      "explanation": "State the gap and preserve evidence rather than fabricating provenance.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-015",
+      "topic": "Forensics",
+      "difficulty": "intermediate",
+      "prompt": "Why analyse a working copy of evidence?",
+      "options": [
+        "Guarantee the copy is safe to execute",
+        "Remove the need for notes",
+        "Hide all examiner actions",
+        "Preserve the original for independent verification"
+      ],
+      "answer": "Preserve the original for independent verification",
+      "explanation": "A working copy and documented handling support repeatability.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-016",
+      "topic": "Forensics",
+      "difficulty": "beginner",
+      "prompt": "A capture contains SYN, SYN-ACK and ACK. What does this show?",
+      "options": [
+        "The supplied three-way handshake",
+        "Verified application safety",
+        "Confirmed data theft",
+        "An identified attacker"
+      ],
+      "answer": "The supplied three-way handshake",
+      "explanation": "Transport setup alone does not establish application properties or intent.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-017",
+      "topic": "Home lab",
+      "difficulty": "beginner",
+      "prompt": "Where should a training service port be published for this local lab?",
+      "options": [
+        "Every public interface",
+        "IPv4 loopback on the learner computer",
+        "A public router forwarding rule",
+        "A production database host"
+      ],
+      "answer": "IPv4 loopback on the learner computer",
+      "explanation": "The package is designed for local isolated practice.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-018",
+      "topic": "Home lab",
+      "difficulty": "intermediate",
+      "prompt": "Which reset action is scoped to the supplied Compose project?",
+      "options": [
+        "Delete all Docker volumes",
+        "Prune every image",
+        "Compose down for the named lab project",
+        "Remove all host firewall rules"
+      ],
+      "answer": "Compose down for the named lab project",
+      "explanation": "Use the named project rather than deleting unrelated environments.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-019",
+      "topic": "Home lab",
+      "difficulty": "beginner",
+      "prompt": "What does an imported local verification receipt prove to the website?",
+      "options": [
+        "A signed remote attestation",
+        "The learner identity",
+        "That every command was run honestly",
+        "It contains a local observation in the expected format"
+      ],
+      "answer": "It contains a local observation in the expected format",
+      "explanation": "A learner-controlled receipt is not a cryptographic attestation.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-020",
+      "topic": "Home lab",
+      "difficulty": "beginner",
+      "prompt": "Why pin a container image digest in a reproducible package?",
+      "options": [
+        "Identify the selected image content",
+        "Guarantee it has no vulnerabilities",
+        "Make every architecture identical",
+        "Replace testing"
+      ],
+      "answer": "Identify the selected image content",
+      "explanation": "A digest identifies content; validation and maintenance remain necessary.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-021",
+      "topic": "Fundamentals",
+      "difficulty": "intermediate",
+      "prompt": "Why distinguish attempted, completed and passed?",
+      "options": [
+        "They are interchangeable",
+        "Finishing an exercise is different from answering it correctly",
+        "A score proves certification",
+        "Completion identifies an attacker"
+      ],
+      "answer": "Finishing an exercise is different from answering it correctly",
+      "explanation": "Progress should describe what the learner actually did and the checks that passed.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-022",
+      "topic": "Fundamentals",
+      "difficulty": "beginner",
+      "prompt": "Are 100000 numbered cases from reused templates 100000 independently authored lessons?",
+      "options": [
+        "Yes",
+        "Only when numbered",
+        "No",
+        "Only when stored in JSON"
+      ],
+      "answer": "No",
+      "explanation": "Addressable procedural variations and authored learning content are different counts.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-023",
+      "topic": "Fundamentals",
+      "difficulty": "beginner",
+      "prompt": "What makes a reference to a native tool different from a browser tool?",
+      "options": [
+        "A card installs it automatically",
+        "A browser runs any shell command",
+        "Every reference is an online service",
+        "A reference does not execute its native binary"
+      ],
+      "answer": "A reference does not execute its native binary",
+      "explanation": "Installation and execution capability must be verified separately.",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "security-extension-024",
+      "topic": "Fundamentals",
+      "difficulty": "intermediate",
+      "prompt": "Which target is appropriate for the supplied training package?",
+      "options": [
+        "The isolated environment you own or are authorised to use",
+        "An arbitrary public host",
+        "An unrelated account",
+        "A production system without permission"
+      ],
+      "answer": "The isolated environment you own or are authorised to use",
+      "explanation": "Keep practice within its owned or explicitly authorised scope.",
+      "source": "https://www.nist.gov/cyberframework"
     }
   ],
   "games": [
@@ -19036,6 +19396,54 @@
       "kind": "Official source documentation",
       "description": "Read the real upstream project\u2019s usage and scope. No scanner runs in this browser; use tools only in an explicitly authorised local lab.",
       "url": "https://github.com/OJ/gobuster"
+    },
+    {
+      "id": "cisa-phishing",
+      "title": "Recognise and report phishing",
+      "topic": "SOC",
+      "kind": "Official reference",
+      "description": "Official guidance for recognising suspicious requests and reporting messages.",
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+      "id": "nist-firewalls",
+      "title": "Firewall policy and rule ordering",
+      "topic": "Networking",
+      "kind": "Official reference",
+      "description": "NIST SP 800-41 Revision 1: background for firewall policy and deployment.",
+      "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+    },
+    {
+      "id": "nist-dfir",
+      "title": "Forensics in incident response",
+      "topic": "Forensics",
+      "kind": "Official reference",
+      "description": "NIST SP 800-86: integrating forensic techniques into incident response.",
+      "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+    },
+    {
+      "id": "owasp-sessions",
+      "title": "Session-management controls",
+      "topic": "Web security",
+      "kind": "Official reference",
+      "description": "OWASP guidance on session lifecycle, expiry and related controls.",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+    },
+    {
+      "id": "rfc-tcp",
+      "title": "TCP protocol specification",
+      "topic": "Networking",
+      "kind": "Official reference",
+      "description": "RFC 9293 provides the TCP specification behind the supplied handshake exercise.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    {
+      "id": "juice-shop",
+      "title": "OWASP Juice Shop project",
+      "topic": "Web security",
+      "kind": "Official reference",
+      "description": "Official documentation for a deliberately vulnerable training application. Run it only in an isolated authorised environment; it is not provisioned by this website.",
+      "url": "https://owasp.org/www-project-juice-shop/"
     },
     {
       "id": "learning-nmap-official-guide",

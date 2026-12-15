@@ -22,6 +22,7 @@ jobs:
             /tests/
             /supabase/
             /learning-source/
+            /home-labs/
             /.well-known/
       - uses: actions/setup-node@v4
         with:
@@ -34,6 +35,7 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow==11.3.0
           python learning-source/core/build_app.py --out public/learning
           python scripts/build-catalogue.py
+          python scripts/package-home-lab.py
       - name: Validate migrated learning source
         working-directory: learning-source
         run: python -m unittest discover -s tests
@@ -47,9 +49,23 @@ jobs:
         with:
           path: dist-public
           retention-days: 1
+  home-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /home-labs/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exercise local segmentation package and clean its project
+        run: python home-labs/segmentation/test_journey.py
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [build, home-lab]
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -49,5 +49,53 @@
     "kind": "Official source documentation",
     "description": "Read the real upstream project\u2019s usage and scope. No scanner runs in this browser; use tools only in an explicitly authorised local lab.",
     "url": "https://github.com/OJ/gobuster"
+  },
+  {
+    "id": "cisa-phishing",
+    "title": "Recognise and report phishing",
+    "topic": "SOC",
+    "kind": "Official reference",
+    "description": "Official guidance for recognising suspicious requests and reporting messages.",
+    "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+  },
+  {
+    "id": "nist-firewalls",
+    "title": "Firewall policy and rule ordering",
+    "topic": "Networking",
+    "kind": "Official reference",
+    "description": "NIST SP 800-41 Revision 1: background for firewall policy and deployment.",
+    "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+  },
+  {
+    "id": "nist-dfir",
+    "title": "Forensics in incident response",
+    "topic": "Forensics",
+    "kind": "Official reference",
+    "description": "NIST SP 800-86: integrating forensic techniques into incident response.",
+    "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+  },
+  {
+    "id": "owasp-sessions",
+    "title": "Session-management controls",
+    "topic": "Web security",
+    "kind": "Official reference",
+    "description": "OWASP guidance on session lifecycle, expiry and related controls.",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+  },
+  {
+    "id": "rfc-tcp",
+    "title": "TCP protocol specification",
+    "topic": "Networking",
+    "kind": "Official reference",
+    "description": "RFC 9293 provides the TCP specification behind the supplied handshake exercise.",
+    "url": "https://www.rfc-editor.org/rfc/rfc9293"
+  },
+  {
+    "id": "juice-shop",
+    "title": "OWASP Juice Shop project",
+    "topic": "Web security",
+    "kind": "Official reference",
+    "description": "Official documentation for a deliberately vulnerable training application. Run it only in an isolated authorised environment; it is not provisioned by this website.",
+    "url": "https://owasp.org/www-project-juice-shop/"
   }
 ]

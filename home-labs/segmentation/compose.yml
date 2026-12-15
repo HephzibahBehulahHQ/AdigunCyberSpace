@@ -1,0 +1,30 @@
+services:
+  gateway:
+    build: .
+    environment:
+      LAB_ROLE: gateway
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8787}:8080"
+    networks: [front]
+    dns: [127.0.0.1]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 96m
+  training-api:
+    build: .
+    environment:
+      LAB_ROLE: service
+    networks: [service]
+    dns: [127.0.0.1]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 96m
+networks:
+  front:
+    driver: bridge
+  service:
+    internal: true
