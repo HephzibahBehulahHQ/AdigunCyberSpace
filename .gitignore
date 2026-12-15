@@ -1,0 +1,7 @@
+dist-public/
+work/
+__pycache__/
+*.pyc
+learning-source/build-app/
+learning-source/.venv/
+.env*

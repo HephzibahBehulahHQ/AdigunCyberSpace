@@ -1,0 +1,32 @@
+{
+  "digest": "09ef59cb460bb1bb",
+  "sha256": {
+    "app.js": "75ac45519b58ab6f4ba441e4bd45f933224f3d47a5a001c740b9eabd855c7b4b",
+    "data.json": "8445d6cab3fda9ba013d2b548ffdc923fff4ecfa16d1deb4273ed9bb95123aeb",
+    "embed-bridge.js": "fe085caa24bcde8a6690d701e8558995801bb190d4993821e7690dd8eb19d1ce",
+    "guided-learning.js": "b93dc0d2cb8b97db7e214a2c71280465c411b4cc32a9ea99eef3e069ee919828",
+    "icon-192.png": "6ea671797e4939a905184ebd72a0337f54c167e407f7e69c5b2ccbf3fe83a555",
+    "icon-512.png": "3a362acec31523fff927f2260d9287429759e760cfb6278eff14df590c3cc93e",
+    "icon.svg": "adcd5a63086f0527b3d8f1296c229e94f7014d8b2b4b9075886690e45f68b6c3",
+    "index.html": "fe2cadb4aad5ce7a1e7bc8af7f496218480fc17c8ffe3b2d6a5a99f72c03b548",
+    "manifest.webmanifest": "c86d8d3b1b0107d6e3a2a8cf28aca9b8820d9a97a0edd27afc8f4071f0561352",
+    "network_lab.py": "d3c8e47c4c2166a4e8634597970302b81eb0dd0bf5736b06bcc2311b798d3d64",
+    "python-engine.js": "4f72f5f3530959d9674b5800888e0f4096412f974c3b8be719d9d22f3d1a9c5f",
+    "runtime/LICENSE-pyodide.txt": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+    "runtime/LICENSE-python.txt": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+    "runtime/SOURCE.txt": "7913e02b0cc16636189601e2e4579ad10a0dbe1a69795b10548e4308e7b9f2c6",
+    "runtime/pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+    "runtime/pyodide.asm.mjs": "f7cdc8ece80678ceb712f8e65ebe6d3a83203a180c399865f49612a051693635",
+    "runtime/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+    "runtime/pyodide.mjs": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+    "runtime/python_stdlib.zip": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+    "scenario-worker.js": "9e0ad7e6ba80055b75ed1437d479156ae64062742995e4f32046039c3597a0a6",
+    "scenarios.py": "d924e5202e38581186d7b897a52902715593637c06dab4db1661c216587418aa",
+    "start.html": "6b022cce992613da76b814c45b57172072c3f54ea6f003f4825ed9db4832708c",
+    "start.js": "b505c5e025565837729e7dd2cd444a882c81df88593f8717dac5d0c037396f2e",
+    "style.css": "903cf02ad9a072ff5b6c50a2911cdbd42db0bcb888b8b8181c50817bcd561f21",
+    "workbench.css": "1d357610cac61d8ef6df9988fec9f91cc492eb9c078fe95564e644772804b866",
+    "workbench.js": "d03274d605aac4872182172ae412fbfeedc836946b184a844cba6321bc20dd7b",
+    "sw.js": "e01ddebe76154043009eb97f26414c5b45e8d972f7b2bbb3cdd03e14c9186061"
+  }
+}
