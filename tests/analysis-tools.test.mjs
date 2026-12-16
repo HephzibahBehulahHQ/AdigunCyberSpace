@@ -24,7 +24,7 @@ test('models state their assumptions and JWT inspection never claims verificatio
 test('retained library contains actual bounded records with source paths, no capacity targets',()=>{
  const d=JSON.parse(fs.readFileSync(new URL('../public/knowledge-records.json',import.meta.url)));assert.equal(d.records.length,624);
  assert.equal(new Set(d.records.map(r=>r.id)).size,624);for(const r of d.records){assert.ok(r.title&&r.source&&r.details);assert.notEqual(r.category,'targets');}
- assert.equal(new Set(ANALYSIS_TOOLS.map(x=>x.id)).size,14);
+ assert.equal(new Set(ANALYSIS_TOOLS.map(x=>x.id)).size,17);
 });
 
 test('measured throughput and bandwidth-delay use stated units and reject invalid intervals',()=>{
@@ -40,5 +40,7 @@ test('non-cyber resources and numeric Python/data topics are routed out of Cyber
 
 test('all real analysis modes have discoverable local Studio destinations in four languages',async()=>{
  const {analysisSearchEntries}=await import('../public/retained-workbench.mjs');
- for(const locale of ['en','de','yo','pcm']){const entries=analysisSearchEntries(locale);assert.equal(entries.length,14);assert.ok(entries.every(x=>x.title&&x.mode==='tools'));assert.equal(new Set(entries.map(x=>x.id)).size,14);assert.ok(entries.some(x=>x.id==='umask'));}
+ for(const locale of ['en','de','yo','pcm']){const entries=analysisSearchEntries(locale);assert.equal(entries.length,17);assert.ok(entries.every(x=>x.title&&x.mode==='tools'));assert.equal(new Set(entries.map(x=>x.id)).size,17);assert.ok(entries.some(x=>x.id==='umask'));}
 });
+
+test('resource measurements combine usage aliases without invented host access',async()=>{const {resourceUsage,loadPerCore,portRange}=await import('../public/analysis-tools.mjs');const r=resourceUsage('25 100');assert.equal(r.usedPercent,25);assert.equal(r.remaining,75);assert.equal(resourceUsage('0 100').usedPercent,0);assert.equal(resourceUsage('100 100').remaining,0);for(const x of ['101 100','-1 100','1 0','NaN 1','1 2 3'])assert.throws(()=>resourceUsage(x));assert.equal(loadPerCore('2.5 4').loadPerCore,.625);for(const x of ['1 0','1 1.5','-1 2','Infinity 2'])assert.throws(()=>loadPerCore(x));assert.equal(portRange('0').reserved,true);assert.match(portRange('1023').range,/System/);assert.match(portRange('1024').range,/User/);assert.match(portRange('49151').range,/User/);assert.match(portRange('49152').range,/Dynamic/);assert.equal(portRange('65535').port,65535);for(const x of ['65536','-1','1.5','1 2',''])assert.throws(()=>portRange(x));});
