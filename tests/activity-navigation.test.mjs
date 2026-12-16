@@ -11,3 +11,5 @@ test('old exercise links open the specific exercise rather than the default lab'
 test('unknown and malformed destinations fall back safely without keeping stale activity IDs',()=>{
  assert.deepEqual(parseStudioLocation('#studio/not-a-view/old-item'),{view:'academy',id:null});assert.deepEqual(parseStudioLocation('#studio/labs/%zz'),{view:'labs',id:null});assert.deepEqual(parseStudioLocation('#studio/labs'),{view:'labs',id:null});assert.throws(()=>activityURL('unknown'));
 });
+
+test('retired Technology Lab bookmarks reach owned native views',()=>{for(const key of ['toolbench','toolbox','megaTools'])assert.deepEqual(parseStudioLocation(legacyActivityURL('#'+key)),{view:'tools',id:null});assert.deepEqual(parseStudioLocation(legacyActivityURL('#knowledgeLibrary')),{view:'knowledge',id:null});for(const key of ['ebookVault','resourceMatrix'])assert.deepEqual(parseStudioLocation(legacyActivityURL('#'+key)),{view:'library',id:null});});
