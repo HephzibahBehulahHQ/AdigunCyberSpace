@@ -1,0 +1,132 @@
+{
+  "questions": [
+    {
+      "id": "retained-hallo-waf",
+      "topic": "Web Security",
+      "difficulty": "beginner",
+      "prompt": "What does WAF stand for?",
+      "options": [
+        "Web Application Firewall",
+        "World Application Framework",
+        "Web Access Function",
+        "Wide Area Firewall"
+      ],
+      "answer": "Web Application Firewall",
+      "explanation": "A web application firewall filters HTTP application traffic according to configured rules. It does not replace secure application design.",
+      "source": "https://cheatsheetseries.owasp.org/",
+      "provenance": "hallo cybersecurity/legacy-source/quiz.js; ambiguity and misleading password examples reviewed during migration"
+    },
+    {
+      "id": "retained-hallo-https-port",
+      "topic": "Networking",
+      "difficulty": "beginner",
+      "prompt": "Which port is registered for the HTTPS service?",
+      "options": [
+        "443",
+        "80",
+        "25",
+        "110"
+      ],
+      "answer": "443",
+      "explanation": "443 is the registered HTTPS service port. A port number does not prove which service is actually listening or that a certificate is trustworthy.",
+      "source": "https://www.iana.org/assignments/service-names-port-numbers/",
+      "provenance": "hallo cybersecurity/legacy-source/quiz.js; ambiguity and misleading password examples reviewed during migration"
+    },
+    {
+      "id": "retained-hallo-phishing",
+      "topic": "Security Fundamentals",
+      "difficulty": "beginner",
+      "prompt": "Which request is a typical phishing warning sign?",
+      "options": [
+        "An unexpected message asks you to disclose a password using its link",
+        "A known support contact confirms an independently opened ticket",
+        "A read-only service status page reports maintenance",
+        "A password manager generates a unique random password"
+      ],
+      "answer": "An unexpected message asks you to disclose a password using its link",
+      "explanation": "Unexpected credential requests require independent verification through a known channel. No universal claim about the most common attack is made.",
+      "source": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+      "provenance": "hallo cybersecurity/legacy-source/quiz.js; ambiguity and misleading password examples reviewed during migration"
+    },
+    {
+      "id": "retained-hallo-xss",
+      "topic": "Web Security",
+      "difficulty": "beginner",
+      "prompt": "What does XSS stand for?",
+      "options": [
+        "Cross-Site Scripting",
+        "Cross-System Scanning",
+        "External Session Storage",
+        "Extended Secure Shell"
+      ],
+      "answer": "Cross-Site Scripting",
+      "explanation": "XSS is execution of untrusted script in a web security context. Context-aware encoding and safe DOM APIs are important defenses.",
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "provenance": "hallo cybersecurity/legacy-source/quiz.js; ambiguity and misleading password examples reviewed during migration"
+    },
+    {
+      "id": "retained-hallo-password",
+      "topic": "Security Fundamentals",
+      "difficulty": "beginner",
+      "prompt": "Which practice best avoids predictable password patterns?",
+      "options": [
+        "Generate a long unique random password and store it in a password manager",
+        "Reuse P@ssw0rd!2024 everywhere",
+        "Replace a with @ in a common word",
+        "Use the same memorable password for every account"
+      ],
+      "answer": "Generate a long unique random password and store it in a password manager",
+      "explanation": "Predictable substitutions and public example strings are not evidence of password strength. Prefer long unique generated passwords; use additional authentication protections.",
+      "source": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+      "provenance": "hallo cybersecurity/legacy-source/quiz.js; ambiguity and misleading password examples reviewed during migration"
+    },
+    {
+      "id": "retained-hallo-encryption",
+      "topic": "Cryptography",
+      "difficulty": "beginner",
+      "prompt": "What is encryption primarily designed to protect?",
+      "options": [
+        "Confidentiality of data when keys and algorithms are managed correctly",
+        "Availability of every service",
+        "Truthfulness of the plaintext",
+        "Elimination of all malware"
+      ],
+      "answer": "Confidentiality of data when keys and algorithms are managed correctly",
+      "explanation": "Encryption controls access to plaintext. Integrity, authenticity and availability need their own appropriate mechanisms and configuration.",
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "provenance": "hallo cybersecurity/legacy-source/quiz.js; ambiguity and misleading password examples reviewed during migration"
+    },
+    {
+      "id": "retained-hallo-vpn",
+      "topic": "Networking",
+      "difficulty": "beginner",
+      "prompt": "What does VPN stand for?",
+      "options": [
+        "Virtual Private Network",
+        "Verified Public Node",
+        "Variable Port Namespace",
+        "Virtual Packet Number"
+      ],
+      "answer": "Virtual Private Network",
+      "explanation": "A VPN creates a protected network connection under its configured trust model; it does not automatically make every endpoint trustworthy.",
+      "source": "https://csrc.nist.gov/pubs/sp/800/77/r1/final",
+      "provenance": "hallo cybersecurity/legacy-source/quiz.js; ambiguity and misleading password examples reviewed during migration"
+    },
+    {
+      "id": "retained-hallo-malware",
+      "topic": "Security Fundamentals",
+      "difficulty": "beginner",
+      "prompt": "Which item describes a defensive control rather than malware?",
+      "options": [
+        "Firewall",
+        "Ransomware",
+        "Trojan",
+        "Worm"
+      ],
+      "answer": "Firewall",
+      "explanation": "A firewall enforces traffic policy. Ransomware, trojans and worms describe forms of malicious software.",
+      "source": "https://www.cisa.gov/secure-our-world",
+      "provenance": "hallo cybersecurity/legacy-source/quiz.js; ambiguity and misleading password examples reviewed during migration"
+    }
+  ]
+}

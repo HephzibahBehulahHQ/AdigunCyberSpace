@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url)));
 const data=read('public/catalogue.json');
 test('all migrated learning categories and every game have usable source content',()=>{
- assert.equal(data.paths.length,9);assert.equal(data.labs.length,19);assert.equal(data.questions.length,94);assert.equal(data.games.length,12);assert.equal(data.tools.length,154);
+ assert.equal(data.paths.length,9);assert.equal(data.labs.length,19);assert.equal(data.questions.length,102);assert.equal(data.games.length,12);assert.equal(data.tools.length,154);
  for(const game of data.games){const bank=data.gameQuestions[game.type==='caesar'?'cipher':game.id];assert.ok(bank?.length,game.id);for(const q of bank){assert.equal(typeof q.answer,'string');assert.ok(q.explanation);if(game.type==='multiple_choice')assert.ok(q.options.includes(q.answer));}}
  assert.equal(Object.values(data.gameQuestions).reduce((n,x)=>n+x.length,0),62);
 });
