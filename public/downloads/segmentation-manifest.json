@@ -1,9 +1,9 @@
 {
   "lab": "network-segmentation",
-  "sha256": "04c96a6991a1b990ccf1b6634c34d1d5602b26e1b2aa993f0b8bf3705d1b8dea",
+  "sha256": "3cf6387a5f9ad14063c11300f224edf76e0cebb4dc67005cfe76bae2adb29bf5",
   "files": {
     "README.md": "743a7e4d55cd2095b0cd2a4136bd30cf84ea1178b9b1d9ed34f7d99c3c70cf8f",
-    "Dockerfile": "b1a46940b480612522bddde7333a9b21fc7b868e4957a3b2ce84efab985fbf7c",
+    "Dockerfile": "c1c986018c7dd1c7cb9ea5943f304c8fee40b0ff9fd2e144be9205f4fc48ff7b",
     "compose.yml": "6d32c03b50bf7e2ba3b98520d533acd0915ca011136c933db0726b8233d18d9b",
     "compose.fixed.yml": "f1db1250f7c5361a2e86bba3a6742cef09651e4662dfb2465962a50cdac8a86f",
     "server.py": "d70869f78910f67b4e0d5ade7c939d960405da81ea0babf2ca959115f478c729",

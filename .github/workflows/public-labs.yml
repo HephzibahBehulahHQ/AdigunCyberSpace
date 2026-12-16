@@ -20,6 +20,7 @@ jobs:
             /public/
             /scripts/
             /tests/
+            /docs/migrations/hallo/
             /supabase/
             /learning-source/
             /home-labs/
@@ -45,7 +46,7 @@ jobs:
           node --check public/model.mjs
           node --test tests/*.test.mjs
           node scripts/build-public.mjs
-      - name: Verify named transfer quantities in the fixed Studio
+      - name: Verify transfer controls and retained DHCP references
         run: |
           npm install --prefix "$RUNNER_TEMP/cyber-browser" --no-audit --no-fund playwright-core@1.57.0
           export NODE_PATH="$RUNNER_TEMP/cyber-browser/node_modules"
@@ -53,8 +54,10 @@ jobs:
           export PRODUCT_TEST_CHROMIUM="$(node -p "require('playwright-core').chromium.executablePath()")"
           python -m http.server 33461 --bind 127.0.0.1 --directory dist-public > "$RUNNER_TEMP/cyber-browser-server.log" 2>&1 &
           test_server_pid=$!
+          export CYBERSPACE_TEST_URL="http://127.0.0.1:33461/"
           trap 'kill "$test_server_pid"' EXIT
           node tests/browser/transfer-quantities.cjs
+          node tests/browser/method-references.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-public
