@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {subnetDetails,permissionDetails,umaskDetails,passwordSpace,transferSeconds,privateAddress,hexDecode,textHex,base64Decode,base64Encode,jwtInspect,ANALYSIS_TOOLS} from '../public/analysis-tools.mjs';
+import {subnetDetails,permissionDetails,umaskDetails,passwordSpace,transferSeconds,privateAddress,hexDecode,textHex,base64Decode,base64Encode,jwtInspect,measuredRate,bandwidthDelay,ANALYSIS_TOOLS} from '../public/analysis-tools.mjs';
 test('IPv4 boundaries and RFC3021 host semantics are calculated, not guessed',()=>{
  assert.equal(subnetDetails('192.0.2.44/24').network,'192.0.2.0');assert.equal(subnetDetails('192.0.2.44/0').addresses,4294967296);
  assert.equal(subnetDetails('192.0.2.44/31').usable,2);assert.equal(subnetDetails('192.0.2.44/32').usable,1);
@@ -24,5 +24,10 @@ test('models state their assumptions and JWT inspection never claims verificatio
 test('retained library contains actual bounded records with source paths, no capacity targets',()=>{
  const d=JSON.parse(fs.readFileSync(new URL('../public/knowledge-records.json',import.meta.url)));assert.equal(d.records.length,652);
  assert.equal(new Set(d.records.map(r=>r.id)).size,652);for(const r of d.records){assert.ok(r.title&&r.source&&r.details);assert.notEqual(r.category,'targets');}
- assert.equal(new Set(ANALYSIS_TOOLS.map(x=>x.id)).size,12);
+ assert.equal(new Set(ANALYSIS_TOOLS.map(x=>x.id)).size,14);
+});
+
+test('measured throughput and bandwidth-delay use stated units and reject invalid intervals',()=>{
+ assert.equal(measuredRate('1000000 2').bitsPerSecond,4000000);assert.equal(measuredRate('0 2').bitsPerSecond,0);assert.equal(bandwidthDelay('100000000 20').bytes,250000);assert.equal(bandwidthDelay('100000000 0').bits,0);
+ for(const x of ['10 0','10 -1','10','x y'])assert.throws(()=>measuredRate(x));for(const x of ['1 -2','-1 2','Infinity 2'])assert.throws(()=>bandwidthDelay(x));
 });
