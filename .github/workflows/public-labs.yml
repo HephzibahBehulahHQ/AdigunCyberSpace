@@ -45,7 +45,7 @@ jobs:
           node --check public/model.mjs
           node --test tests/*.test.mjs
           node scripts/build-public.mjs
-      - name: Verify named transfer quantities in the fixed Studio
+      - name: Verify transfer controls and retained DHCP references
         run: |
           npm install --prefix "$RUNNER_TEMP/cyber-browser" --no-audit --no-fund playwright-core@1.57.0
           export NODE_PATH="$RUNNER_TEMP/cyber-browser/node_modules"
@@ -55,6 +55,7 @@ jobs:
           test_server_pid=$!
           trap 'kill "$test_server_pid"' EXIT
           node tests/browser/transfer-quantities.cjs
+          node tests/browser/method-references.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-public

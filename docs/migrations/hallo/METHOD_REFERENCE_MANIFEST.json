@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "sourcePath": "cross-domain/legacy-source/mega-tools.js",
+  "table": "TOOL_METHODS",
+  "callableEntriesIncluded": 0,
+  "records": [
+    {
+      "sourceName": "DHCP Pool",
+      "targetRecord": "topic-dhcp",
+      "mergedIntoExistingReference": true,
+      "formula": "No universal equation",
+      "note": "1. Define the subnet. 2. Reserve gateway, servers and fixed devices. 3. Choose the dynamic address range inside the subnet. 4. Configure lease time, gateway and DNS. 5. Test that a client receives an address in the intended range.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "DHCP Scope",
+      "targetRecord": "topic-dhcp",
+      "mergedIntoExistingReference": true,
+      "formula": "Pool range = first usable address … last usable address",
+      "note": "Choose a subnet, calculate its usable range, exclude reserved addresses, then define the remaining dynamic range.",
+      "kind": "reference-only"
+    }
+  ]
+}

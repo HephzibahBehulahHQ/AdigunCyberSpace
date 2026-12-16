@@ -6760,6 +6760,22 @@
         "formula": "Discover → Offer → Request → Ack",
         "related": [
           "ipv4"
+        ],
+        "retainedMethods": [
+          {
+            "title": "DHCP Pool",
+            "formula": "No universal equation",
+            "note": "1. Define the subnet. 2. Reserve gateway, servers and fixed devices. 3. Choose the dynamic address range inside the subnet. 4. Configure lease time, gateway and DNS. 5. Test that a client receives an address in the intended range.",
+            "kind": "reference-only",
+            "scope": "Reading reference only; no DHCP server, address allocation or network operation is executed."
+          },
+          {
+            "title": "DHCP Scope",
+            "formula": "Pool range = first usable address … last usable address",
+            "note": "Choose a subnet, calculate its usable range, exclude reserved addresses, then define the remaining dynamic range.",
+            "kind": "reference-only",
+            "scope": "Reading reference only; no DHCP server, address allocation or network operation is executed."
+          }
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
