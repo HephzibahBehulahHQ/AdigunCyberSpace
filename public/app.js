@@ -1,3 +1,4 @@
+import './legacy-cache-cleanup.mjs';
 import {renderEvidenceTerminal} from './evidence-terminal.mjs';
 import {renderAnalysis,renderKnowledge,analysisSearchEntries} from './retained-workbench.mjs';
 import {activityURL,parseStudioLocation,legacyActivityURL} from './activity-navigation.mjs';
