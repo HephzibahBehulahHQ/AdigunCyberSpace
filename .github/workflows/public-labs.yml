@@ -54,6 +54,7 @@ jobs:
           export PRODUCT_TEST_CHROMIUM="$(node -p "require('playwright-core').chromium.executablePath()")"
           python -m http.server 33461 --bind 127.0.0.1 --directory dist-public > "$RUNNER_TEMP/cyber-browser-server.log" 2>&1 &
           test_server_pid=$!
+          export CYBERSPACE_TEST_URL="http://127.0.0.1:33461/"
           trap 'kill "$test_server_pid"' EXIT
           node tests/browser/transfer-quantities.cjs
           node tests/browser/method-references.cjs
