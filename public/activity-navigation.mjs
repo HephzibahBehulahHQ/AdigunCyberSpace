@@ -1,4 +1,4 @@
-export const STUDIO_VIEWS=Object.freeze(['academy','learn','labs','quiz','games','library','tools','workspace','cases','network-plc','scenarios','guided','soc','systems','web-security','dfir','home-lab']);
+export const STUDIO_VIEWS=Object.freeze(['knowledge','academy','learn','labs','quiz','games','library','tools','workspace','cases','network-plc','scenarios','guided','soc','systems','web-security','dfir','home-lab']);
 const legacyActivities=Object.freeze({web:'access-bench',logs:'evidence-log',integrity:'integrity-bench',terminal:'fixture-terminal',network:'network'});
 const legacyViews=Object.freeze({learn:'learn',paths:'learn',game:'games',progress:'workspace',resources:'library',cases:'cases',quiz:'quiz',labs:'labs',studio:'academy'});
 export function activityURL(view,id=null){if(!STUDIO_VIEWS.includes(view))throw Error('Unknown Studio view');return '#studio/'+view+(typeof id==='string'&&id.length>0&&id.length<=200?'/'+encodeURIComponent(id):'')}
