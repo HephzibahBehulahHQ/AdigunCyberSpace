@@ -20,6 +20,7 @@ jobs:
             /public/
             /scripts/
             /tests/
+            /docs/migrations/hallo/
             /supabase/
             /learning-source/
             /home-labs/
