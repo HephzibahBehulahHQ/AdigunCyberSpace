@@ -22,12 +22,23 @@ test('models state their assumptions and JWT inspection never claims verificatio
  const r=jwtInspect(ANALYSIS_TOOLS.find(t=>t.id==='jwt').example);assert.equal(r.verified,false);assert.equal(r.payload.sub,'training');assert.throws(()=>jwtInspect('not.a.token'));
 });
 test('retained library contains actual bounded records with source paths, no capacity targets',()=>{
- const d=JSON.parse(fs.readFileSync(new URL('../public/knowledge-records.json',import.meta.url)));assert.equal(d.records.length,652);
- assert.equal(new Set(d.records.map(r=>r.id)).size,652);for(const r of d.records){assert.ok(r.title&&r.source&&r.details);assert.notEqual(r.category,'targets');}
+ const d=JSON.parse(fs.readFileSync(new URL('../public/knowledge-records.json',import.meta.url)));assert.equal(d.records.length,624);
+ assert.equal(new Set(d.records.map(r=>r.id)).size,624);for(const r of d.records){assert.ok(r.title&&r.source&&r.details);assert.notEqual(r.category,'targets');}
  assert.equal(new Set(ANALYSIS_TOOLS.map(x=>x.id)).size,14);
 });
 
 test('measured throughput and bandwidth-delay use stated units and reject invalid intervals',()=>{
  assert.equal(measuredRate('1000000 2').bitsPerSecond,4000000);assert.equal(measuredRate('0 2').bitsPerSecond,0);assert.equal(bandwidthDelay('100000000 20').bytes,250000);assert.equal(bandwidthDelay('100000000 0').bits,0);
  for(const x of ['10 0','10 -1','10','x y'])assert.throws(()=>measuredRate(x));for(const x of ['1 -2','-1 2','Infinity 2'])assert.throws(()=>bandwidthDelay(x));
+});
+
+test('non-cyber resources and numeric Python/data topics are routed out of CyberSpace',()=>{
+ const records=JSON.parse(fs.readFileSync(new URL('../public/knowledge-records.json',import.meta.url))).records;
+ for(const name of ['Kaggle','All About Circuits','Bible Gateway','Figma','PDF Drive'])assert.ok(!records.some(r=>r.title===name));
+ assert.ok(records.some(r=>r.title==='Wireshark'));assert.ok(records.some(r=>r.title==='PortSwigger Academy'));assert.ok(!records.some(r=>['topic-pandas','topic-numpy','topic-scikit-learn'].includes(r.id)));
+});
+
+test('all real analysis modes have discoverable local Studio destinations in four languages',async()=>{
+ const {analysisSearchEntries}=await import('../public/retained-workbench.mjs');
+ for(const locale of ['en','de','yo','pcm']){const entries=analysisSearchEntries(locale);assert.equal(entries.length,14);assert.ok(entries.every(x=>x.title&&x.mode==='tools'));assert.equal(new Set(entries.map(x=>x.id)).size,14);assert.ok(entries.some(x=>x.id==='umask'));}
 });

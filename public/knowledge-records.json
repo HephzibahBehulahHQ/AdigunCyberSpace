@@ -6301,16 +6301,6 @@
       "source": "cross-domain/legacy-source/tree-data.js"
     },
     {
-      "id": "hallo-443",
-      "category": "Official & project references",
-      "title": "Figma",
-      "summary": "Collaborative design tool for UI/UX prototyping.",
-      "details": {
-        "url": "https://figma.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
       "id": "hallo-444",
       "category": "Official & project references",
       "title": "Netlify",
@@ -6411,216 +6401,6 @@
       "source": "cross-domain/legacy-source/tree-data.js"
     },
     {
-      "id": "hallo-454",
-      "category": "Official & project references",
-      "title": "Kaggle",
-      "summary": "Datasets, competitions, and ML notebooks.",
-      "details": {
-        "url": "https://kaggle.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-455",
-      "category": "Official & project references",
-      "title": "Google Colab",
-      "summary": "Free cloud-based Python notebooks with GPU.",
-      "details": {
-        "url": "https://colab.research.google.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-456",
-      "category": "Official & project references",
-      "title": "BigQuery",
-      "summary": "Serverless data warehouse from Google Cloud.",
-      "details": {
-        "url": "https://cloud.google.com/bigquery"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-457",
-      "category": "Official & project references",
-      "title": "Tableau",
-      "summary": "Business intelligence and data visualization.",
-      "details": {
-        "url": "https://tableau.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-458",
-      "category": "Official & project references",
-      "title": "Power BI",
-      "summary": "Microsoft business analytics service.",
-      "details": {
-        "url": "https://powerbi.microsoft.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-459",
-      "category": "Official & project references",
-      "title": "Database Star",
-      "summary": "Free datasets for data science projects.",
-      "details": {
-        "url": "https://database.star"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-460",
-      "category": "Official & project references",
-      "title": "All About Circuits",
-      "summary": "Free electrical engineering textbooks and resources.",
-      "details": {
-        "url": "https://allaboutcircuits.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-461",
-      "category": "Official & project references",
-      "title": "Electronics Tutorials",
-      "summary": "Electronics tutorials and circuit theory.",
-      "details": {
-        "url": "https://electronics-tutorials.ws"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-462",
-      "category": "Official & project references",
-      "title": "CircuitLab",
-      "summary": "Online circuit simulator and schematic editor.",
-      "details": {
-        "url": "https://circuitlab.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-463",
-      "category": "Official & project references",
-      "title": "Texas Instruments",
-      "summary": "Electronic components and reference designs.",
-      "details": {
-        "url": "https://ti.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-464",
-      "category": "Official & project references",
-      "title": "Arduino",
-      "summary": "Open-source electronics platform.",
-      "details": {
-        "url": "https://arduino.cc"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-465",
-      "category": "Official & project references",
-      "title": "Raspberry Pi",
-      "summary": "Single-board computers for projects.",
-      "details": {
-        "url": "https://raspberrypi.org"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-466",
-      "category": "Official & project references",
-      "title": "Airbus Official",
-      "summary": "Airbus aircraft and aerospace technology.",
-      "details": {
-        "url": "https://airbus.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-467",
-      "category": "Official & project references",
-      "title": "FAA Resources",
-      "summary": "Federal Aviation Administration resources.",
-      "details": {
-        "url": "https://faa.gov"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-468",
-      "category": "Official & project references",
-      "title": "SKYbrary",
-      "summary": "Aviation safety knowledge base.",
-      "details": {
-        "url": "https://skybrary.aero"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-469",
-      "category": "Official & project references",
-      "title": "FlightGlobal",
-      "summary": "Aviation news and industry insights.",
-      "details": {
-        "url": "https://flightglobal.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-470",
-      "category": "Official & project references",
-      "title": "Open Library",
-      "summary": "Millions of free eBooks from the Internet Archive.",
-      "details": {
-        "url": "https://openlibrary.org"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-471",
-      "category": "Official & project references",
-      "title": "Project Gutenberg",
-      "summary": "Over 60,000 free classic eBooks.",
-      "details": {
-        "url": "https://gutenberg.org"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-472",
-      "category": "Official & project references",
-      "title": "PDF Drive",
-      "summary": "Free PDF eBooks for download.",
-      "details": {
-        "url": "https://pdfdrive.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-473",
-      "category": "Official & project references",
-      "title": "GenZ Bible",
-      "summary": "Modern Bible reading platform for youth.",
-      "details": {
-        "url": "https://genz-bible.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-474",
-      "category": "Official & project references",
-      "title": "Bible Gateway",
-      "summary": "Read and search the Bible in multiple versions.",
-      "details": {
-        "url": "https://biblegateway.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
       "id": "hallo-475",
       "category": "Official & project references",
       "title": "AWS",
@@ -6711,36 +6491,6 @@
       "source": "cross-domain/legacy-source/tree-data.js"
     },
     {
-      "id": "hallo-484",
-      "category": "Official & project references",
-      "title": "Home Assistant",
-      "summary": "Open-source home automation platform.",
-      "details": {
-        "url": "https://home-assistant.io"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-485",
-      "category": "Official & project references",
-      "title": "IoT For All",
-      "summary": "IoT news, articles, and resources.",
-      "details": {
-        "url": "https://iotforall.com"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
-      "id": "hallo-486",
-      "category": "Official & project references",
-      "title": "Eclipse IoT",
-      "summary": "Open-source IoT projects and tools.",
-      "details": {
-        "url": "https://eclipse.org"
-      },
-      "source": "cross-domain/legacy-source/tree-data.js"
-    },
-    {
       "id": "topic-networking",
       "category": "network",
       "title": "networking",
@@ -6754,6 +6504,9 @@
           "tcp",
           "udp",
           "ip"
+        ],
+        "aliases": [
+          "net"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -6771,6 +6524,9 @@
         "related": [
           "ipv6",
           "cidr"
+        ],
+        "aliases": [
+          "ip"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -6969,6 +6725,9 @@
         "formula": "Usually 48 bits in Ethernet",
         "related": [
           "arp"
+        ],
+        "aliases": [
+          "mac"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7081,6 +6840,9 @@
         "formula": "SYN → SYN/ACK → ACK",
         "related": [
           "tcp-flags"
+        ],
+        "aliases": [
+          "handshake"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7162,6 +6924,9 @@
         "related": [
           "https",
           "status-codes"
+        ],
+        "aliases": [
+          "web"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7345,6 +7110,9 @@
         "related": [
           "http",
           "api"
+        ],
+        "aliases": [
+          "status"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7394,6 +7162,9 @@
         "formula": "Secure, HttpOnly, SameSite",
         "related": [
           "session"
+        ],
+        "aliases": [
+          "cookie"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7506,6 +7277,9 @@
         "formula": "DOM, events, APIs",
         "related": [
           "dom"
+        ],
+        "aliases": [
+          "js"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7668,6 +7442,9 @@
         "related": [
           "database",
           "least-privilege"
+        ],
+        "aliases": [
+          "sql"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7861,6 +7638,9 @@
         "related": [
           "sha256",
           "salt"
+        ],
+        "aliases": [
+          "hash"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7877,6 +7657,9 @@
         "formula": "256-bit digest",
         "related": [
           "hashing"
+        ],
+        "aliases": [
+          "sha"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -7973,6 +7756,9 @@
         "formula": "Shared secret key",
         "related": [
           "encryption"
+        ],
+        "aliases": [
+          "crypto"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -8212,6 +7998,9 @@
         "desc": "Data describing another data object.",
         "formula": "Author, timestamps, format, etc.",
         "related": [
+          "forensics"
+        ],
+        "aliases": [
           "forensics"
         ]
       },
@@ -8666,55 +8455,6 @@
       "source": "programming/legacy-source/terminal-expansion.js"
     },
     {
-      "id": "topic-pandas",
-      "category": "python",
-      "title": "pandas",
-      "summary": "Python library for tabular data manipulation.",
-      "details": {
-        "id": "pandas",
-        "cat": "python",
-        "desc": "Python library for tabular data manipulation.",
-        "formula": "DataFrame/Series",
-        "related": [
-          "python",
-          "numpy"
-        ]
-      },
-      "source": "programming/legacy-source/terminal-expansion.js"
-    },
-    {
-      "id": "topic-numpy",
-      "category": "python",
-      "title": "numpy",
-      "summary": "Python numerical array library.",
-      "details": {
-        "id": "numpy",
-        "cat": "python",
-        "desc": "Python numerical array library.",
-        "formula": "ndarray and vectorized operations",
-        "related": [
-          "pandas"
-        ]
-      },
-      "source": "programming/legacy-source/terminal-expansion.js"
-    },
-    {
-      "id": "topic-scikit-learn",
-      "category": "python",
-      "title": "scikit learn",
-      "summary": "Python machine-learning toolkit.",
-      "details": {
-        "id": "scikit-learn",
-        "cat": "python",
-        "desc": "Python machine-learning toolkit.",
-        "formula": "Preprocessing, models and metrics",
-        "related": [
-          "classification"
-        ]
-      },
-      "source": "programming/legacy-source/terminal-expansion.js"
-    },
-    {
       "id": "topic-python",
       "category": "python",
       "title": "python",
@@ -8726,6 +8466,9 @@
         "formula": "Indentation + objects + libraries",
         "related": [
           "pandas"
+        ],
+        "aliases": [
+          "py"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -8758,6 +8501,9 @@
         "formula": "[1,2,3]",
         "related": [
           "tuples"
+        ],
+        "aliases": [
+          "list"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -8774,6 +8520,9 @@
         "formula": "{'key':'value'}",
         "related": [
           "lists"
+        ],
+        "aliases": [
+          "dict"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -8790,6 +8539,9 @@
         "formula": "(1,2,3)",
         "related": [
           "lists"
+        ],
+        "aliases": [
+          "tuple"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -8806,6 +8558,9 @@
         "formula": "{1,2,3}",
         "related": [
           "dictionaries"
+        ],
+        "aliases": [
+          "set"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -8998,6 +8753,9 @@
         "formula": "Repos, issues, actions and reviews",
         "related": [
           "git"
+        ],
+        "aliases": [
+          "gh"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -9142,6 +8900,9 @@
         "formula": "Separate data from instructions + validate tool actions",
         "related": [
           "guardrail"
+        ],
+        "aliases": [
+          "injection"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
