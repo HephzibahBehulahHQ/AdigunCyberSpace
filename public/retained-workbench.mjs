@@ -1,0 +1,38 @@
+import {ANALYSIS_TOOLS} from './analysis-tools.mjs';
+const locales=['en','de','yo','pcm'];
+const words={en:['Local analysis','Run analysis','Reset example','Export result','Input','Result','Select a tool','Search knowledge','All subjects','Previous','Next','Read a record','Source record','No matching records','Invalid input. Check the stated format.'],de:['Lokale Analyse','Analyse starten','Beispiel zurücksetzen','Ergebnis exportieren','Eingabe','Ergebnis','Werkzeug wählen','Wissen durchsuchen','Alle Themen','Zurück','Weiter','Eintrag lesen','Quelleneintrag','Keine passenden Einträge','Ungültige Eingabe. Angegebenes Format prüfen.'],yo:['Ìtúpalẹ̀ lórí ẹ̀rọ','Ṣe ìtúpalẹ̀','Dá àpẹẹrẹ padà','Gbé èsì jáde','Ìwọlé','Èsì','Yan irinṣẹ́','Wá ìmọ̀','Gbogbo ẹ̀ka','Ṣáájú','Tókàn','Ka àkọsílẹ̀','Àkọsílẹ̀ orísun','Kò sí àkọsílẹ̀ tó bá a mu','Ìwọlé kò tọ́. Ṣàyẹ̀wò ìlànà tí a fi hàn.'],pcm:['Local analysis','Run analysis','Reset example','Export result','Input','Result','Choose tool','Search knowledge','All topics','Previous','Next','Read record','Source record','No matching record','Input no correct. Check the format shown.']};
+const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const localeCopy=locale=>words[locale]||words.en;
+const pick=(s,l)=>s.split('|')[Math.max(0,locales.indexOf(l))];
+function exportResult(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=node('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+export function renderAnalysis(root,locale='en'){
+ const copy=localeCopy(locale);let version=0,last=null;root.replaceChildren();root.className='activity retained-analysis';
+ const title=node('h2',copy[0]),selector=node('select'),input=node('textarea'),label=node('label',copy[4]),hint=node('p'),output=node('pre'),actions=node('div'),run=node('button',copy[1]),reset=node('button',copy[2]),download=node('button',copy[3]);
+ selector.setAttribute('aria-label',copy[6]);input.maxLength=200000;input.rows=4;input.id='analysis-input';label.htmlFor=input.id;output.id='analysis-result';output.setAttribute('role','status');output.className='tool-output';actions.className='filters';download.disabled=true;
+ for(const tool of ANALYSIS_TOOLS){const o=node('option',pick(tool.title,locale));o.value=tool.id;selector.append(o)}
+ function current(){return ANALYSIS_TOOLS.find(t=>t.id===selector.value)}
+ function clear(){version++;last=null;download.disabled=true;const tool=current();input.value=tool.example;hint.textContent=tool.hint;output.textContent='';}
+ selector.onchange=clear;reset.onclick=clear;run.onclick=async()=>{const mine=++version;run.disabled=true;download.disabled=true;last=null;output.textContent='';try{const tool=current(),result=await tool.run(input.value);if(!root.isConnected||mine!==version)return;last={tool:tool.id,result,at:new Date().toISOString(),execution:'Local browser only'};output.textContent=typeof result==='string'?result:JSON.stringify(result,null,2);download.disabled=false;}catch{if(mine===version)output.textContent=copy[14];}finally{run.disabled=false}};
+ input.oninput=()=>{version++;last=null;download.disabled=true;output.textContent=''};download.onclick=()=>{if(last)exportResult('cyberspace-analysis.json',last)};
+ actions.append(run,reset,download);root.append(title,selector,label,input,hint,actions,node('h3',copy[5]),output);clear();
+}
+let recordsPromise;
+export function loadKnowledge(){return recordsPromise??=fetch('./knowledge-records.json').then(r=>{if(!r.ok)throw Error('Knowledge records unavailable');return r.json()}).then(d=>d.records).catch(e=>{recordsPromise=null;throw e})}
+function showValue(host,value,depth=0){
+ if(depth>5){host.append(node('pre',JSON.stringify(value,null,2)));return}
+ if(typeof value==='string'){
+  let url;try{url=new URL(value)}catch{}
+  if(url?.protocol==='https:'&&!url.username&&!url.password){const a=node('a',value);a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';host.append(a)}else host.append(node('span',value));return;
+ }
+ if(Array.isArray(value)){const list=node('ul');for(const v of value){const li=node('li');showValue(li,v,depth+1);list.append(li)}host.append(list);return}
+ if(value&&typeof value==='object'){const dl=node('dl');for(const [k,v]of Object.entries(value)){dl.append(node('dt',k));const dd=node('dd');showValue(dd,v,depth+1);dl.append(dd)}host.append(dl);return}host.append(node('span',String(value)));
+}
+export async function renderKnowledge(root,locale='en'){
+ const copy=localeCopy(locale),heading=node('h1',copy[7]);root.replaceChildren(heading);let records;try{records=await loadKnowledge()}catch(e){if(root.contains(heading))root.append(node('p',e.message));return}if(!root.contains(heading))return;
+ const filters=node('div'),search=node('input'),category=node('select'),list=node('div'),detail=node('section'),pager=node('div'),previous=node('button',copy[9]),next=node('button',copy[10]),count=node('p');let page=0,selected=null;
+ filters.className='filters';search.type='search';search.placeholder=copy[7];search.setAttribute('aria-label',copy[7]);category.setAttribute('aria-label',copy[8]);const all=node('option',copy[8]);all.value='';category.append(all);
+ for(const name of [...new Set(records.map(x=>x.category))].sort()){const o=node('option',name);o.value=name;category.append(o)}list.className='retained-records';detail.className='activity retained-detail';detail.id='knowledge-detail';detail.tabIndex=-1;pager.className='filters';count.setAttribute('role','status');
+ function open(record){selected=record.id;detail.replaceChildren(node('h2',record.title),node('p',record.summary));showValue(detail,record.details);detail.append(node('p',copy[12]+': '+record.source));const save=node('button',copy[3]);save.onclick=()=>exportResult('cyberspace-reference.json',record);detail.append(save);detail.focus({preventScroll:true});}
+ function paint(){const q=search.value.toLowerCase(),rows=records.filter(r=>(!category.value||category.value===r.category)&&JSON.stringify([r.title,r.summary,r.details]).toLowerCase().includes(q)),pages=Math.max(1,Math.ceil(rows.length/12));page=Math.max(0,Math.min(page,pages-1));list.replaceChildren();for(const record of rows.slice(page*12,page*12+12)){const button=node('button',record.title+' · '+record.category);button.onclick=()=>open(record);button.setAttribute('aria-controls',detail.id);list.append(button)}count.textContent=rows.length+' / '+records.length+' · '+(page+1)+' / '+pages;previous.disabled=page===0;next.disabled=page>=pages-1;if(!rows.some(r=>r.id===selected)){selected=null;detail.replaceChildren(node('p',rows.length?copy[11]:copy[13]));}}
+ search.oninput=category.onchange=()=>{page=0;paint()};previous.onclick=()=>{page--;paint()};next.onclick=()=>{page++;paint()};filters.append(search,category);pager.append(previous,next);root.append(filters,count,list,pager,detail);paint();
+}

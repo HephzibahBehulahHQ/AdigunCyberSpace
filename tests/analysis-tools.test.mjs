@@ -1,0 +1,28 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {subnetDetails,permissionDetails,umaskDetails,passwordSpace,transferSeconds,privateAddress,hexDecode,textHex,base64Decode,base64Encode,jwtInspect,ANALYSIS_TOOLS} from '../public/analysis-tools.mjs';
+test('IPv4 boundaries and RFC3021 host semantics are calculated, not guessed',()=>{
+ assert.equal(subnetDetails('192.0.2.44/24').network,'192.0.2.0');assert.equal(subnetDetails('192.0.2.44/0').addresses,4294967296);
+ assert.equal(subnetDetails('192.0.2.44/31').usable,2);assert.equal(subnetDetails('192.0.2.44/32').usable,1);
+ for(const x of ['300.0.0.1/24','1.2.3.4/33','1.2.3.4/1/2','1.2.3/24','1.2.3.4/2.5'])assert.throws(()=>subnetDetails(x));
+ assert.equal(privateAddress('172.16.0.1').rfc1918,true);assert.equal(privateAddress('172.32.0.1').rfc1918,false);
+});
+test('umask uses bit clearing rather than the incorrect legacy subtraction',()=>{
+ assert.equal(permissionDetails('640'),'rw-r-----');assert.equal(umaskDetails('666 027').result,'640');
+ assert.equal(umaskDetails('640 022').result,'640');assert.equal(umaskDetails('777 777').result,'000');
+ for(const s of ['888','640 999','foo'])assert.throws(()=>umaskDetails(s));
+});
+test('UTF8 transformations preserve non-ASCII and refuse malformed data',()=>{
+ const s='HB · Ẹ káàbọ̀';assert.equal(hexDecode(textHex(s)),s);assert.equal(base64Decode(base64Encode(s)),s);
+ for(const bad of ['0','gg','c0 af'])assert.throws(()=>hexDecode(bad));for(const bad of ['=','YQ','%%%%'])assert.throws(()=>base64Decode(bad));
+});
+test('models state their assumptions and JWT inspection never claims verification',()=>{
+ assert.equal(passwordSpace('2 10').bits,10);assert.equal(transferSeconds('1000000 10000000 80').seconds,1);
+ for(const s of ['1 -2','0 2','2 0','2 1.5'])assert.throws(()=>passwordSpace(s));
+ for(const s of ['1 0 80','1 2 0','1 2 101'])assert.throws(()=>transferSeconds(s));
+ const r=jwtInspect(ANALYSIS_TOOLS.find(t=>t.id==='jwt').example);assert.equal(r.verified,false);assert.equal(r.payload.sub,'training');assert.throws(()=>jwtInspect('not.a.token'));
+});
+test('retained library contains actual bounded records with source paths, no capacity targets',()=>{
+ const d=JSON.parse(fs.readFileSync(new URL('../public/knowledge-records.json',import.meta.url)));assert.equal(d.records.length,652);
+ assert.equal(new Set(d.records.map(r=>r.id)).size,652);for(const r of d.records){assert.ok(r.title&&r.source&&r.details);assert.notEqual(r.category,'targets');}
+ assert.equal(new Set(ANALYSIS_TOOLS.map(x=>x.id)).size,12);
+});
