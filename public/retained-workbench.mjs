@@ -1,3 +1,4 @@
+import {mountTransferFields} from './transfer-quantities.mjs';
 import {ANALYSIS_TOOLS} from './analysis-tools.mjs';
 const locales=['en','de','yo','pcm'];
 const words={en:['Local analysis','Run analysis','Reset example','Export result','Input','Result','Select a tool','Search knowledge','All subjects','Previous','Next','Read a record','Source record','No matching records','Invalid input. Check the stated format.'],de:['Lokale Analyse','Analyse starten','Beispiel zurücksetzen','Ergebnis exportieren','Eingabe','Ergebnis','Werkzeug wählen','Wissen durchsuchen','Alle Themen','Zurück','Weiter','Eintrag lesen','Quelleneintrag','Keine passenden Einträge','Ungültige Eingabe. Angegebenes Format prüfen.'],yo:['Ìtúpalẹ̀ lórí ẹ̀rọ','Ṣe ìtúpalẹ̀','Dá àpẹẹrẹ padà','Gbé èsì jáde','Ìwọlé','Èsì','Yan irinṣẹ́','Wá ìmọ̀','Gbogbo ẹ̀ka','Ṣáájú','Tókàn','Ka àkọsílẹ̀','Àkọsílẹ̀ orísun','Kò sí àkọsílẹ̀ tó bá a mu','Ìwọlé kò tọ́. Ṣàyẹ̀wò ìlànà tí a fi hàn.'],pcm:['Local analysis','Run analysis','Reset example','Export result','Input','Result','Choose tool','Search knowledge','All topics','Previous','Next','Read record','Source record','No matching record','Input no correct. Check the format shown.']};
@@ -8,16 +9,18 @@ const pick=(s,l)=>s.split('|')[Math.max(0,locales.indexOf(l))];
 function exportResult(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=node('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 export function analysisSearchEntries(locale='en'){return ANALYSIS_TOOLS.map(tool=>({id:tool.id,mode:'tools',title:pick(tool.title,locale),description:tool.hint}));}
 export function renderAnalysis(root,locale='en',selectedId=null){
- const copy=localeCopy(locale);let version=0,last=null;root.replaceChildren();root.className='activity retained-analysis';
+ const copy=localeCopy(locale);let version=0,last=null,quantities=null;root.replaceChildren();root.className='activity retained-analysis';
  const title=node('h2',copy[0]),selector=node('select'),input=node('textarea'),label=node('label',copy[4]),hint=node('p'),output=node('pre'),actions=node('div'),run=node('button',copy[1]),reset=node('button',copy[2]),download=node('button',copy[3]);
  selector.setAttribute('aria-label',copy[6]);input.maxLength=200000;input.rows=4;input.id='analysis-input';label.htmlFor=input.id;output.id='analysis-result';output.setAttribute('role','status');output.className='tool-output';actions.className='filters';download.disabled=true;
  for(const tool of ANALYSIS_TOOLS){const o=node('option',pick(tool.title,locale));o.value=tool.id;selector.append(o)}
  if(ANALYSIS_TOOLS.some(tool=>tool.id===selectedId))selector.value=selectedId;
  function current(){return ANALYSIS_TOOLS.find(t=>t.id===selector.value)}
- function clear(){version++;last=null;download.disabled=true;const tool=current();input.value=tool.example;hint.textContent=tool.hint;output.textContent='';}
- selector.onchange=clear;reset.onclick=clear;run.onclick=async()=>{const mine=++version;run.disabled=true;download.disabled=true;last=null;output.textContent='';try{const tool=current(),result=await tool.run(input.value);if(!root.isConnected||mine!==version)return;last={tool:tool.id,result,at:new Date().toISOString(),execution:'Local browser only'};output.textContent=typeof result==='string'?result:JSON.stringify(result,null,2);download.disabled=false;}catch{if(mine===version)output.textContent=copy[14];}finally{run.disabled=false}};
- input.oninput=()=>{version++;last=null;download.disabled=true;output.textContent=''};download.onclick=()=>{if(last)exportResult('cyberspace-analysis.json',last)};
- actions.append(run,reset,download);root.append(title,selector,label,input,hint,actions,node('h3',copy[5]),output);clear();
+ const quantityHost=node('div');
+ function invalidate(){version++;last=null;download.disabled=true;output.textContent=''}
+ function clear(resetDraft=false){invalidate();const tool=current();input.value=tool.example;const named=['rate','transfer'].includes(tool.id);input.hidden=label.hidden=hint.hidden=named;quantityHost.hidden=!named;quantities=named?mountTransferFields(quantityHost,tool.id,locale,invalidate,resetDraft):null;hint.textContent=tool.hint;}
+ selector.onchange=()=>clear();reset.onclick=()=>clear(true);run.onclick=async()=>{const mine=++version;run.disabled=true;download.disabled=true;last=null;output.textContent='';try{const tool=current(),result=await tool.run(quantities?quantities.read():input.value);if(!root.isConnected||mine!==version)return;last={tool:tool.id,...(quantities?{suppliedQuantities:quantities.snapshot()}:{}),result,at:new Date().toISOString(),execution:'Local browser only'};output.textContent=typeof result==='string'?result:JSON.stringify(result,null,2);download.disabled=false;}catch{if(mine===version){output.textContent=copy[14];quantities?.markInvalid();}}finally{run.disabled=false}};
+ input.oninput=invalidate;quantityHost.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();run.click()}};download.onclick=()=>{if(last)exportResult('cyberspace-analysis.json',last)};
+ actions.append(run,reset,download);root.append(title,selector,label,input,quantityHost,hint,actions,node('h3',copy[5]),output);clear();
 }
 let recordsPromise;
 export function loadKnowledge(){return recordsPromise??=fetch('./knowledge-records.json').then(r=>{if(!r.ok)throw Error('Knowledge records unavailable');return r.json()}).then(d=>d.records).catch(e=>{recordsPromise=null;throw e})}
