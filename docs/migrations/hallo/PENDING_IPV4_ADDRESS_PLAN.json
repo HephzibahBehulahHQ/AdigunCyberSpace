@@ -1,0 +1,78 @@
+{
+  "batchId": "ipv4-address-plan-1",
+  "sourceCSV": "hallo/remaining-work/legacy-toolbox-backlog.csv",
+  "sourceCSVAtAuditSHA256": "abc5cf5d73536feb88657a5daf617b432b7242c2ed51e2d42bdb54164647ad51",
+  "sourceNames": 5,
+  "sourceRows": 5,
+  "newTools": 0,
+  "totalAnalysisModes": 22,
+  "records": [
+    {
+      "sourceName": "IPv4 Range",
+      "sourceCategories": {
+        "Networking & IP": 1
+      },
+      "scope": "Inclusive normalized CIDR network-to-last address range, /0 through /32.",
+      "receiverMode": "subnet",
+      "receiverURL": "https://adiguncyberspace.hephzibahbehulah.com/#studio/tools/subnet"
+    },
+    {
+      "sourceName": "Network Range",
+      "sourceCategories": {
+        "Networking & IP": 1
+      },
+      "scope": "Same normalized CIDR range as IPv4 Range; one native subnet mode, no separate card.",
+      "receiverMode": "subnet",
+      "receiverURL": "https://adiguncyberspace.hephzibahbehulah.com/#studio/tools/subnet"
+    },
+    {
+      "sourceName": "Subnet Host Count",
+      "sourceCategories": {
+        "Networking & IP": 1
+      },
+      "scope": "CIDR address count and conventional usable-host count, including RFC3021 /31 and /32 host routes. Not public routability.",
+      "receiverMode": "subnet",
+      "receiverURL": "https://adiguncyberspace.hephzibahbehulah.com/#studio/tools/subnet"
+    },
+    {
+      "sourceName": "Host Bits",
+      "sourceCategories": {
+        "Networking & IP": 1
+      },
+      "scope": "32 minus CIDR prefix length.",
+      "receiverMode": "subnet",
+      "receiverURL": "https://adiguncyberspace.hephzibahbehulah.com/#studio/tools/subnet"
+    },
+    {
+      "sourceName": "Subnet Bits",
+      "sourceCategories": {
+        "Networking & IP": 1
+      },
+      "scope": "CIDR network-prefix length only. No classful parent or borrowed-bit count is inferred.",
+      "receiverMode": "subnet",
+      "receiverURL": "https://adiguncyberspace.hephzibahbehulah.com/#studio/tools/subnet"
+    }
+  ],
+  "preservedAPI": [
+    "network",
+    "prefix",
+    "mask",
+    "wildcard",
+    "last",
+    "addresses",
+    "usable",
+    "semantics"
+  ],
+  "newResultFields": [
+    "hostBits",
+    "firstUsable",
+    "lastUsable",
+    "rangeScope"
+  ],
+  "assumptions": [
+    "IPv4/CIDR only, not IPv6, VLSM, aggregation, discovery or route verification",
+    "Prefix is CIDR network bits, not classful borrowed bits",
+    "Usable excludes only subnet network and broadcast when prefix<31; special-purpose reservations and actual assignments are not tested"
+  ],
+  "releaseGate": "All five donor rows remain pending until independent CyberSpace production deployment and exact live artifact verification pass."
+}

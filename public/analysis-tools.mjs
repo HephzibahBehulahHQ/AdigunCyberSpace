@@ -4,7 +4,23 @@ const fail=message=>{throw Error(message)};
 function numeric(text){const n=Number(text);return String(text).trim()!==''&&Number.isFinite(n)?n:fail('Enter a finite number.');}
 function ipv4(text){if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(text))fail('Enter an IPv4 address.');const o=text.split('.').map(Number);if(o.some(x=>x>255))fail('IPv4 octets must be 0–255.');return o.reduce((v,n)=>(v*256+n)>>>0,0)}
 const ipString=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
-export function subnetDetails(text){const [address,prefix,...rest]=text.trim().split('/');if(rest.length||!/^\d{1,2}$/.test(prefix||''))fail('Use IPv4/prefix, /0–32.');const ip=ipv4(address),p=Number(prefix);if(p>32)fail('Prefix must be /0–32.');const mask=p===0?0:(0xffffffff<<(32-p))>>>0,network=(ip&mask)>>>0,last=(network|~mask)>>>0;return {network:ipString(network),prefix:p,mask:ipString(mask),wildcard:ipString((~mask)>>>0),last:ipString(last),addresses:2**(32-p),usable:p>=31?2**(32-p):2**(32-p)-2,semantics:p===31?'RFC 3021 point-to-point; both addresses usable':p===32?'Single host route':'Conventional broadcast subnet'};}
+export function subnetDetails(text){
+ const [address,prefix,...rest]=text.trim().split('/');
+ if(rest.length||!/^\d{1,2}$/.test(prefix||''))fail('Use IPv4/prefix, /0–32.');
+ const ip=ipv4(address),p=Number(prefix);
+ if(p>32)fail('Prefix must be /0–32.');
+ const mask=p===0?0:(0xffffffff<<(32-p))>>>0;
+ const network=(ip&mask)>>>0,last=(network|~mask)>>>0;
+ return {
+  network:ipString(network),prefix:p,hostBits:32-p,
+  mask:ipString(mask),wildcard:ipString((~mask)>>>0),last:ipString(last),
+  addresses:2**(32-p),usable:p>=31?2**(32-p):2**(32-p)-2,
+  firstUsable:ipString(p>=31?network:network+1),
+  lastUsable:ipString(p>=31?last:last-1),
+  semantics:p===31?'RFC 3021 point-to-point; both addresses usable':p===32?'Single host route':'Conventional broadcast subnet',
+  rangeScope:'CIDR arithmetic only. Prefix is the network-prefix bit count, not bits borrowed from a parent. Usable excludes only network/broadcast where applicable; special-purpose reservations and actual routing are not checked.',
+ };
+}
 export function permissionDetails(text){if(!/^[0-7]{3}$/.test(text.trim()))fail('Use three octal digits, such as 640.');return text.trim().split('').map(x=>{const n=Number(x);return ((n&4)?'r':'-')+((n&2)?'w':'-')+((n&1)?'x':'-')}).join('');}
 export function umaskDetails(text){const p=text.trim().split(/[ ,]+/);if(p.length!==2||p.some(x=>!/^0?[0-7]{3}$/.test(x)))fail('Use requested mode and mask: 666 027.');const requested=parseInt(p[0],8),mask=parseInt(p[1],8),mode=requested&~mask&0o777;return {requested:requested.toString(8).padStart(3,'0'),mask:mask.toString(8).padStart(3,'0'),result:mode.toString(8).padStart(3,'0'),symbolic:permissionDetails(mode.toString(8).padStart(3,'0')),scope:'Permission-bit model; default ACLs and application chmod can change actual results.'};}
 export function passwordSpace(text){const p=text.trim().split(/[ ,]+/).map(numeric);if(p.length!==2||!Number.isInteger(p[0])||!Number.isInteger(p[1])||p[0]<1||p[0]>1000000||p[1]<1||p[1]>10000)fail('Use alphabet size 1–1000000 and length 1–10000.');return {bits:p[1]*Math.log2(p[0]),log10Combinations:p[1]*Math.log10(p[0]),assumption:'Independent uniformly random characters. This is not a strength estimate for a human-chosen password.'};}
@@ -27,7 +43,12 @@ export const ANALYSIS_TOOLS=[
 {id:'port-range',title:'TCP/UDP port range|TCP/UDP-Portbereich|Ìwọ̀n ibùdó TCP/UDP|TCP/UDP port range',example:'443',hint:'Integer port 0–65535 · classification only',run:portRange},
 {id:'rate',title:'Measured average transfer rate|Gemessene mittlere Übertragungsrate|Ìwọ̀n ìṣàn dátà àárín|Measured average transfer rate',example:'1000000 2',hint:'Transferred bytes, duration seconds',run:measuredRate},
 {id:'bdp',title:'Bandwidth-delay product|Bandbreiten-Verzögerungsprodukt|Ìsọdipúpọ̀ bandwidth àti ìdádúró|Bandwidth-delay product',example:'100000000 20',hint:'Capacity bit/s, RTT milliseconds',run:bandwidthDelay},
-{id:'subnet',title:'IPv4 subnet|IPv4-Subnetz|Subnet IPv4|IPv4 subnet',example:'192.0.2.44/24',hint:'IPv4/CIDR',run:subnetDetails},
+{id:'subnet',title:'IPv4 subnet|IPv4-Subnetz|Subnet IPv4|IPv4 subnet',example:'192.0.2.44/24',hint:'IPv4 range and network range: IPv4/CIDR /0–32; subnet host count, host bits and subnet bits (CIDR network-prefix length). This is arithmetic, not a public-routability test.',hints:{
+ en:'IPv4 range and network range: IPv4/CIDR /0–32; subnet host count, host bits and subnet bits (CIDR network-prefix length). This is arithmetic, not a public-routability test.',
+ de:'IPv4-Adressbereich: IPv4/CIDR /0–32; Hostanzahl, Hostbits und Netzpräfixbits. Die berechneten Hostgrenzen prüfen keine reservierten Bereiche oder tatsächliche Erreichbarkeit.',
+ yo:'Ààlà àdírẹ́sì IPv4: IPv4/CIDR /0–32; iye host, bit host àti bit prefix nẹ́tíwọ́ọ̀kì. Èyí jẹ́ ìṣírò; kò ṣàyẹ̀wò àdírẹ́sì àkànṣe tàbí bí a ṣe lè dé wọn.',
+ pcm:'IPv4 address and network range: enter IPv4/CIDR /0–32. See host count, host bits and network-prefix bits. Na calculation; e no check reserved address or whether network fit reach am.',
+ },run:subnetDetails},
 {id:'permissions',title:'POSIX permissions|POSIX-Rechte|Àṣẹ POSIX|POSIX permissions',example:'640',hint:'Octal mode',run:permissionDetails},
 {id:'umask',title:'POSIX umask|POSIX-Umask|Umask POSIX|POSIX umask',example:'666 027',hint:'Requested mode, mask',run:umaskDetails},
 {id:'space',title:'Random password space|Zufälliger Passwortraum|Ààyè ọ̀rọ̀ aṣínà àrìnàkò|Random password space',example:'62 16',hint:'Alphabet size, length',run:passwordSpace},
