@@ -1,3 +1,4 @@
+import{SYSTEM_HELPERS}from'./system-helpers.mjs';
 // Real local transformations and explicit mathematical models. No network scans, shell or uploads.
 const fail=message=>{throw Error(message)};
 function numeric(text){const n=Number(text);return String(text).trim()!==''&&Number.isFinite(n)?n:fail('Enter a finite number.');}
@@ -20,6 +21,7 @@ export function resourceUsage(text){const p=text.trim().split(/[ ,]+/).map(numer
 export function loadPerCore(text){const p=text.trim().split(/[ ,]+/).map(numeric);if(p.length!==2||p[0]<0||!Number.isSafeInteger(p[1])||p[1]<1)fail('Use a nonnegative load average and a positive integer CPU-core count.');const ratio=p[0]/p[1];return {loadAverage:p[0],cores:p[1],loadPerCore:ratio,scope:'Supplied load average divided by logical CPU count. Load includes runnable/uninterruptible tasks; this is not CPU utilisation percentage or live host monitoring.'};}
 export function portRange(text){if(!/^\d{1,5}$/.test(text.trim()))fail('Use one integer TCP/UDP port, 0–65535.');const port=Number(text);if(port>65535)fail('Port must be 0–65535.');return {port,range:port<1024?'System: 0–1023':port<49152?'User: 1024–49151':'Dynamic/private: 49152–65535',reserved:port===0,scope:'IANA port ranges; port 0 is reserved. A range does not identify an actual running service. No network connection was made.'};}
 export const ANALYSIS_TOOLS=[
+...SYSTEM_HELPERS,
 {id:'resource-usage',title:'Resource usage from measurements|Ressourcennutzung aus Messwerten|Ìlò ohun èlò láti ìwọ̀n|Resource usage from measurements',example:'25 100',hint:'Used, total · same unit · supplied values, not live monitoring',run:resourceUsage},
 {id:'load-per-core',title:'Load average per CPU|Lastmittel je CPU|Load àárín fún CPU|Load average per CPU',example:'2.5 4',hint:'Load average, logical CPU count · not CPU %',run:loadPerCore},
 {id:'port-range',title:'TCP/UDP port range|TCP/UDP-Portbereich|Ìwọ̀n ibùdó TCP/UDP|TCP/UDP port range',example:'443',hint:'Integer port 0–65535 · classification only',run:portRange},

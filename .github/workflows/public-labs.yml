@@ -57,6 +57,7 @@ jobs:
           export CYBERSPACE_TEST_URL="http://127.0.0.1:33461/"
           trap 'kill "$test_server_pid"' EXIT
           node tests/browser/transfer-quantities.cjs
+          node tests/browser/system-helpers.cjs
           node tests/browser/method-references.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
