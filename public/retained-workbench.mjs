@@ -34,12 +34,56 @@ function showValue(host,value,depth=0){
  if(Array.isArray(value)){const list=node('ul');for(const v of value){const li=node('li');showValue(li,v,depth+1);list.append(li)}host.append(list);return}
  if(value&&typeof value==='object'){const dl=node('dl');for(const [k,v]of Object.entries(value)){dl.append(node('dt',k));const dd=node('dd');showValue(dd,v,depth+1);dl.append(dd)}host.append(dl);return}host.append(node('span',String(value)));
 }
+// Organise repeated study sources under one subject; original records remain intact.
+const subjectKey=value=>String(value).normalize('NFKC').trim().toLocaleLowerCase('en').replace(/\s+/gu,' ');
+export function knowledgeSubjects(records){
+ const groups=new Map(),ids=new Set();
+ for(const record of records){
+  if(!record?.id||!record.title||ids.has(record.id))throw Error('Knowledge record needs a unique identity and title');
+  ids.add(record.id);
+  const title=subjectKey(record.title);
+  // Numbered steps are contextual positions, not names of the same subject.
+  const key=/^\d+$/u.test(title)?record.category+'|'+title:title;
+  if(!groups.has(key))groups.set(key,{id:record.id,title:record.title,records:[],categories:[]});
+  const group=groups.get(key);group.records.push(record);
+  if(!group.categories.includes(record.category))group.categories.push(record.category);
+ }
+ return [...groups.values()];
+}
+const subjectText=subject=>subjectKey(JSON.stringify(subject.records.map(r=>[r.title,r.summary,r.details])));
+export function relatedKnowledge(subjects,query,{excludeId=null,limit=8}={}){
+ if(!Number.isInteger(limit)||limit<1||limit>40)throw Error('Related subject limit must be 1–40');
+ const q=subjectKey(query).slice(0,512);if(!q)return [];
+ const tokens=[...new Set(q.split(/[^\p{L}\p{N}+#.\-]+/u).filter(x=>x.length>2))];
+ const hits=[];
+ for(const subject of subjects){
+  if(subject.id===excludeId)continue;
+  const title=subjectKey(subject.title),hay=subjectText(subject);
+  const direct=title.includes(q),phrase=hay.includes(q),shared=tokens.filter(t=>hay.includes(t)).length;
+  if(direct||phrase||shared)hits.push({subject,score:(direct?100:0)+(phrase?20:0)+shared});
+ }
+ return hits.sort((a,b)=>b.score-a.score||a.subject.id.localeCompare(b.subject.id)).slice(0,limit).map(x=>x.subject);
+}
+const subjectWords={
+ en:['Subjects','Source records','Additional source notes','Related subjects','Shared words suggest reading connections; they do not verify a relationship.','No related subjects found.'],
+ de:['Themen','Quelleneinträge','Weitere Quellennotizen','Verwandte Themen','Gemeinsame Wörter schlagen Leseverbindungen vor; sie bestätigen keinen Zusammenhang.','Keine verwandten Themen gefunden.'],
+ yo:['Àwọn kókó','Àkọsílẹ̀ orísun','Àfikún àkọsílẹ̀ orísun','Àwọn kókó tó jọra','Ọ̀rọ̀ tó jọra ń tọ́ka sí ohun tí a lè kà; kò jẹ́ ẹ̀rí ìbáṣepọ̀.','Kò sí kókó tó jọra.'],
+ pcm:['Topics','Source records','More source notes','Related topics','Shared words fit suggest wetin to read; e no prove connection.','No related topic found.']
+};
 export async function renderKnowledge(root,locale='en'){
- const copy=localeCopy(locale),heading=node('h1',copy[7]);root.replaceChildren(heading);let records;try{records=await loadKnowledge()}catch(e){if(root.contains(heading))root.append(node('p',e.message));return}if(!root.contains(heading))return;
- const filters=node('div'),search=node('input'),category=node('select'),list=node('div'),detail=node('section'),pager=node('div'),previous=node('button',copy[9]),next=node('button',copy[10]),count=node('p');let page=0,selected=null;
+ const copy=localeCopy(locale),labels=subjectWords[locale]||subjectWords.en,heading=node('h1',copy[7]);root.replaceChildren(heading);let records;try{records=await loadKnowledge()}catch(e){if(root.contains(heading))root.append(node('p',e.message));return}if(!root.contains(heading))return;
+ const subjects=knowledgeSubjects(records),filters=node('div'),search=node('input'),category=node('select'),list=node('div'),detail=node('section'),pager=node('div'),previous=node('button',copy[9]),next=node('button',copy[10]),count=node('p');let page=0,selected=null;
  filters.className='filters';search.type='search';search.placeholder=copy[7];search.setAttribute('aria-label',copy[7]);category.setAttribute('aria-label',copy[8]);const all=node('option',copy[8]);all.value='';category.append(all);
  for(const name of [...new Set(records.map(x=>x.category))].sort()){const o=node('option',name);o.value=name;category.append(o)}list.className='retained-records';detail.className='activity retained-detail';detail.id='knowledge-detail';detail.tabIndex=-1;pager.className='filters';count.setAttribute('role','status');
- function open(record){selected=record.id;detail.replaceChildren(node('h2',record.title),node('p',record.summary));showValue(detail,record.details);detail.append(node('p',copy[12]+': '+(referenceLabels[locale]||referenceLabels.en)));const save=node('button',copy[3]);save.onclick=()=>exportResult('cyberspace-reference.json',record);detail.append(save);detail.focus({preventScroll:true});}
- function paint(){const q=search.value.toLowerCase(),rows=records.filter(r=>(!category.value||category.value===r.category)&&JSON.stringify([r.title,r.summary,r.details]).toLowerCase().includes(q)),pages=Math.max(1,Math.ceil(rows.length/12));page=Math.max(0,Math.min(page,pages-1));list.replaceChildren();for(const record of rows.slice(page*12,page*12+12)){const button=node('button',record.title+' · '+record.category);button.onclick=()=>open(record);button.setAttribute('aria-controls',detail.id);list.append(button)}count.textContent=rows.length+' / '+records.length+' · '+(page+1)+' / '+pages;previous.disabled=page===0;next.disabled=page>=pages-1;if(!rows.some(r=>r.id===selected)){selected=null;detail.replaceChildren(node('p',rows.length?copy[11]:copy[13]));}}
+ function open(subject){
+  selected=subject.id;detail.dataset.subjectId=subject.id;const record=subject.records[0];detail.replaceChildren(node('h2',subject.title),node('p',record.summary));showValue(detail,record.details);
+  detail.append(node('p',copy[12]+': '+(referenceLabels[locale]||referenceLabels.en)),node('p',labels[1]+': '+subject.records.length));
+  if(subject.records.length>1){const notes=node('details');notes.className='knowledge-source-notes';notes.append(node('summary',labels[2]+' ('+(subject.records.length-1)+')'));for(const variant of subject.records.slice(1)){const section=node('section');section.dataset.sourceRecordId=variant.id;section.append(node('h3',variant.title+' · '+variant.category),node('p',variant.summary));showValue(section,variant.details);notes.append(section)}detail.append(notes)}
+  const save=node('button',copy[3]);save.onclick=()=>exportResult('cyberspace-reference.json',{kind:'knowledge-subject',id:subject.id,title:subject.title,sourceRecords:subject.records});detail.append(save);
+  const related=relatedKnowledge(subjects,search.value.trim()||subject.title,{excludeId:subject.id}),section=node('section'),links=node('div');section.className='knowledge-related';section.append(node('h3',labels[3]),node('p',labels[4]));links.className='knowledge-related-links';
+  for(const target of related){const button=node('button',target.title);button.dataset.relatedSubjectId=target.id;button.setAttribute('aria-controls',detail.id);button.onclick=()=>open(target);links.append(button)}
+  section.append(related.length?links:node('p',labels[5]));detail.append(section);detail.focus({preventScroll:true});detail.scrollIntoView({block:'nearest'});
+ }
+ function paint(){const q=subjectKey(search.value),rows=subjects.filter(s=>(!category.value||s.categories.includes(category.value))&&subjectText(s).includes(q)),pages=Math.max(1,Math.ceil(rows.length/12));page=Math.max(0,Math.min(page,pages-1));list.replaceChildren();for(const subject of rows.slice(page*12,page*12+12)){const button=node('button',subject.title+' · '+subject.categories.join(', '));button.dataset.subjectId=subject.id;button.onclick=()=>open(subject);button.setAttribute('aria-controls',detail.id);list.append(button)}count.textContent=labels[0]+': '+rows.length+' / '+subjects.length+' · '+labels[1]+': '+records.length+' · '+(page+1)+' / '+pages;previous.disabled=page===0;next.disabled=page>=pages-1;if(!rows.some(r=>r.id===selected)){selected=null;delete detail.dataset.subjectId;detail.replaceChildren(node('p',rows.length?copy[11]:copy[13]));}}
  search.oninput=category.onchange=()=>{page=0;paint()};previous.onclick=()=>{page--;paint()};next.onclick=()=>{page++;paint()};filters.append(search,category);pager.append(previous,next);root.append(filters,count,list,pager,detail);paint();
 }
