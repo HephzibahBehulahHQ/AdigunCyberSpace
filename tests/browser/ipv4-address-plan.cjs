@@ -11,6 +11,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
   for(const width of[1440,320]){
    await page.setViewportSize({width,height:900});await page.goto(base+'#studio/tools/subnet');
    const selector=page.locator('#retained-analysis > select'),input=page.locator('#analysis-input'),actions=page.locator('#retained-analysis > .filters button'),output=page.locator('#analysis-result');
+   await selector.locator('option[value=subnet]').waitFor({state:'attached'});
    for(const locale of['en','de','yo','pcm']){
     await page.locator('#language').selectOption(locale);
     assert.equal(await selector.locator('option[value=subnet]').count(),1);
