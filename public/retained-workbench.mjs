@@ -1,3 +1,4 @@
+import{mountSystemFields,SYSTEM_HELPERS}from'./system-helpers.mjs';
 import {mountTransferFields} from './transfer-quantities.mjs';
 import {ANALYSIS_TOOLS} from './analysis-tools.mjs';
 const locales=['en','de','yo','pcm'];
@@ -17,7 +18,7 @@ export function renderAnalysis(root,locale='en',selectedId=null){
  function current(){return ANALYSIS_TOOLS.find(t=>t.id===selector.value)}
  const quantityHost=node('div');
  function invalidate(){version++;last=null;download.disabled=true;output.textContent=''}
- function clear(resetDraft=false){invalidate();const tool=current();input.value=tool.example;const named=['rate','transfer'].includes(tool.id);input.hidden=label.hidden=hint.hidden=named;quantityHost.hidden=!named;quantities=named?mountTransferFields(quantityHost,tool.id,locale,invalidate,resetDraft):null;hint.textContent=tool.hint;}
+ function clear(resetDraft=false){invalidate();const tool=current();input.value=tool.example;const system=SYSTEM_HELPERS.some(x=>x.id===tool.id),named=system||['rate','transfer'].includes(tool.id);input.hidden=label.hidden=hint.hidden=named;quantityHost.hidden=!named;quantities=system?mountSystemFields(quantityHost,tool.id,locale,invalidate,resetDraft):named?mountTransferFields(quantityHost,tool.id,locale,invalidate,resetDraft):null;hint.textContent=tool.hint;}
  selector.onchange=()=>clear();reset.onclick=()=>clear(true);run.onclick=async()=>{const mine=++version;run.disabled=true;download.disabled=true;last=null;output.textContent='';try{const tool=current(),result=await tool.run(quantities?quantities.read():input.value);if(!root.isConnected||mine!==version)return;last={tool:tool.id,...(quantities?{suppliedQuantities:quantities.snapshot()}:{}),result,at:new Date().toISOString(),execution:'Local browser only'};output.textContent=typeof result==='string'?result:JSON.stringify(result,null,2);download.disabled=false;}catch{if(mine===version){output.textContent=copy[14];quantities?.markInvalid();}}finally{run.disabled=false}};
  input.oninput=invalidate;quantityHost.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();run.click()}};download.onclick=()=>{if(last)exportResult('cyberspace-analysis.json',last)};
  actions.append(run,reset,download);root.append(title,selector,label,input,quantityHost,hint,actions,node('h3',copy[5]),output);clear();
