@@ -1,0 +1,1024 @@
+{
+  "sourceBehavior": "cybersecurity/legacy-source/knowledge-graph-engine.js",
+  "sourceSHA256": "e44f7ee35144471f7be20dd6434315295e1edbd312bf9263196e2d45d3b0c893",
+  "sourceRetirementReady": false,
+  "sourceRetirementReason": "Behavior is implemented for owned migrated records only. Legacy global-array dependencies and future catalogue ingestion remain separate unverified source variants; no donor file is retired by this release.",
+  "dataSHA256": "b8147dcd82baedd4f6d3c62720d9b3cfeb90e50553b749f1b725cdf4f5ac7e65",
+  "sourceRecordCount": 624,
+  "visibleSubjectCount": 416,
+  "originalRecordsModified": 0,
+  "newAnalysisModes": 0,
+  "analysisModesRemain": 22,
+  "grouping": "NFKC, trimmed case-folded title and whitespace. Numeric step titles additionally retain category. Source records retain original IDs, categories, details and provenance; grouping is presentation, not a claim that every source assertion is equivalent.",
+  "relatedReading": "Local keyword suggestions over title/summary/details. At most8 unique canonical subjects; never self; deterministic; these are not verified edges or executable tools.",
+  "repeatedSubjectGroups": [
+    {
+      "id": "hallo-0",
+      "title": "HTTPS",
+      "categories": [
+        "network",
+        "concepts",
+        "protocols"
+      ],
+      "sourceRecordIDs": [
+        "hallo-0",
+        "hallo-86",
+        "hallo-171",
+        "topic-https"
+      ]
+    },
+    {
+      "id": "hallo-1",
+      "title": "DNS",
+      "categories": [
+        "network",
+        "concepts",
+        "protocols"
+      ],
+      "sourceRecordIDs": [
+        "hallo-1",
+        "hallo-85",
+        "hallo-172",
+        "topic-dns"
+      ]
+    },
+    {
+      "id": "hallo-2",
+      "title": "SSH",
+      "categories": [
+        "network",
+        "protocols"
+      ],
+      "sourceRecordIDs": [
+        "hallo-2",
+        "hallo-173"
+      ]
+    },
+    {
+      "id": "hallo-3",
+      "title": "SMB",
+      "categories": [
+        "network",
+        "protocols"
+      ],
+      "sourceRecordIDs": [
+        "hallo-3",
+        "hallo-186"
+      ]
+    },
+    {
+      "id": "hallo-4",
+      "title": "RDP",
+      "categories": [
+        "network",
+        "protocols"
+      ],
+      "sourceRecordIDs": [
+        "hallo-4",
+        "hallo-185"
+      ]
+    },
+    {
+      "id": "hallo-5",
+      "title": "TCP",
+      "categories": [
+        "network",
+        "concepts"
+      ],
+      "sourceRecordIDs": [
+        "hallo-5",
+        "hallo-83",
+        "topic-tcp"
+      ]
+    },
+    {
+      "id": "hallo-6",
+      "title": "UDP",
+      "categories": [
+        "network",
+        "concepts"
+      ],
+      "sourceRecordIDs": [
+        "hallo-6",
+        "hallo-84",
+        "topic-udp"
+      ]
+    },
+    {
+      "id": "hallo-7",
+      "title": "IPv4",
+      "categories": [
+        "network"
+      ],
+      "sourceRecordIDs": [
+        "hallo-7",
+        "topic-ipv4"
+      ]
+    },
+    {
+      "id": "hallo-9",
+      "title": "whoami /all",
+      "categories": [
+        "commands",
+        "windowsCommands"
+      ],
+      "sourceRecordIDs": [
+        "hallo-9",
+        "hallo-279"
+      ]
+    },
+    {
+      "id": "hallo-13",
+      "title": "Get-Process",
+      "categories": [
+        "commands",
+        "commandProfiles"
+      ],
+      "sourceRecordIDs": [
+        "hallo-13",
+        "hallo-98"
+      ]
+    },
+    {
+      "id": "hallo-14",
+      "title": "Get-NetTCPConnection",
+      "categories": [
+        "commands",
+        "commandProfiles"
+      ],
+      "sourceRecordIDs": [
+        "hallo-14",
+        "hallo-96"
+      ]
+    },
+    {
+      "id": "hallo-15",
+      "title": "id",
+      "categories": [
+        "commands",
+        "linuxCommands"
+      ],
+      "sourceRecordIDs": [
+        "hallo-15",
+        "hallo-280"
+      ]
+    },
+    {
+      "id": "hallo-19",
+      "title": "NIST CSF 2.0",
+      "categories": [
+        "frameworks",
+        "coreSources",
+        "docs"
+      ],
+      "sourceRecordIDs": [
+        "hallo-19",
+        "hallo-114",
+        "hallo-148",
+        "hallo-432"
+      ]
+    },
+    {
+      "id": "hallo-20",
+      "title": "MITRE ATT&CK",
+      "categories": [
+        "frameworks",
+        "coreSources",
+        "docs"
+      ],
+      "sourceRecordIDs": [
+        "hallo-20",
+        "hallo-115",
+        "hallo-149",
+        "hallo-433"
+      ]
+    },
+    {
+      "id": "hallo-21",
+      "title": "OWASP",
+      "categories": [
+        "frameworks",
+        "docs"
+      ],
+      "sourceRecordIDs": [
+        "hallo-21",
+        "hallo-116",
+        "hallo-434"
+      ]
+    },
+    {
+      "id": "hallo-22",
+      "title": "CIS Controls",
+      "categories": [
+        "frameworks",
+        "coreSources",
+        "docs"
+      ],
+      "sourceRecordIDs": [
+        "hallo-22",
+        "hallo-117",
+        "hallo-163",
+        "hallo-435"
+      ]
+    },
+    {
+      "id": "hallo-29",
+      "title": "Certificate Transparency",
+      "categories": [
+        "osintSources",
+        "osint"
+      ],
+      "sourceRecordIDs": [
+        "hallo-29",
+        "topic-certificate-transparency"
+      ]
+    },
+    {
+      "id": "hallo-30",
+      "title": "RIPEstat",
+      "categories": [
+        "osintSources",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-30",
+        "hallo-274"
+      ]
+    },
+    {
+      "id": "hallo-31",
+      "title": "urlscan.io",
+      "categories": [
+        "osintSources",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-31",
+        "hallo-272"
+      ]
+    },
+    {
+      "id": "hallo-33",
+      "title": "GitHub",
+      "categories": [
+        "osintSources",
+        "Official & project references",
+        "git"
+      ],
+      "sourceRecordIDs": [
+        "hallo-33",
+        "hallo-442",
+        "topic-github"
+      ]
+    },
+    {
+      "id": "hallo-38",
+      "title": "SOC",
+      "categories": [
+        "teams",
+        "securityTeams"
+      ],
+      "sourceRecordIDs": [
+        "hallo-38",
+        "hallo-124",
+        "hallo-343"
+      ]
+    },
+    {
+      "id": "hallo-39",
+      "title": "DFIR",
+      "categories": [
+        "teams",
+        "securityTeams"
+      ],
+      "sourceRecordIDs": [
+        "hallo-39",
+        "hallo-125",
+        "hallo-344"
+      ]
+    },
+    {
+      "id": "hallo-40",
+      "title": "Red Team",
+      "categories": [
+        "teams",
+        "securityTeams",
+        "hackerTypes"
+      ],
+      "sourceRecordIDs": [
+        "hallo-40",
+        "hallo-126",
+        "hallo-334",
+        "hallo-345"
+      ]
+    },
+    {
+      "id": "hallo-41",
+      "title": "Blue Team",
+      "categories": [
+        "teams",
+        "securityTeams",
+        "hackerTypes"
+      ],
+      "sourceRecordIDs": [
+        "hallo-41",
+        "hallo-127",
+        "hallo-335",
+        "hallo-346"
+      ]
+    },
+    {
+      "id": "hallo-42",
+      "title": "Purple Team",
+      "categories": [
+        "teams",
+        "securityTeams",
+        "hackerTypes"
+      ],
+      "sourceRecordIDs": [
+        "hallo-42",
+        "hallo-128",
+        "hallo-336",
+        "hallo-347"
+      ]
+    },
+    {
+      "id": "hallo-43",
+      "title": "GRC",
+      "categories": [
+        "teams",
+        "securityTeams"
+      ],
+      "sourceRecordIDs": [
+        "hallo-43",
+        "hallo-129",
+        "hallo-348"
+      ]
+    },
+    {
+      "id": "hallo-44",
+      "title": "Threat Intelligence",
+      "categories": [
+        "teams",
+        "domains",
+        "securityTeams"
+      ],
+      "sourceRecordIDs": [
+        "hallo-44",
+        "hallo-77",
+        "hallo-130",
+        "hallo-349"
+      ]
+    },
+    {
+      "id": "hallo-45",
+      "title": "Security Engineering",
+      "categories": [
+        "teams",
+        "securityTeams"
+      ],
+      "sourceRecordIDs": [
+        "hallo-45",
+        "hallo-131",
+        "hallo-350"
+      ]
+    },
+    {
+      "id": "hallo-52",
+      "title": "ARP",
+      "categories": [
+        "glossary",
+        "network"
+      ],
+      "sourceRecordIDs": [
+        "hallo-52",
+        "topic-arp"
+      ]
+    },
+    {
+      "id": "hallo-53",
+      "title": "CIDR",
+      "categories": [
+        "glossary",
+        "network"
+      ],
+      "sourceRecordIDs": [
+        "hallo-53",
+        "topic-cidr"
+      ]
+    },
+    {
+      "id": "hallo-54",
+      "title": "IOC",
+      "categories": [
+        "glossary",
+        "security"
+      ],
+      "sourceRecordIDs": [
+        "hallo-54",
+        "topic-ioc"
+      ]
+    },
+    {
+      "id": "hallo-57",
+      "title": "MFA",
+      "categories": [
+        "glossary",
+        "security"
+      ],
+      "sourceRecordIDs": [
+        "hallo-57",
+        "topic-mfa"
+      ]
+    },
+    {
+      "id": "hallo-58",
+      "title": "OSINT",
+      "categories": [
+        "glossary",
+        "domains",
+        "osint"
+      ],
+      "sourceRecordIDs": [
+        "hallo-58",
+        "hallo-78",
+        "topic-osint"
+      ]
+    },
+    {
+      "id": "hallo-67",
+      "title": "Ethical Hacking",
+      "categories": [
+        "domains",
+        "concepts"
+      ],
+      "sourceRecordIDs": [
+        "hallo-67",
+        "hallo-90"
+      ]
+    },
+    {
+      "id": "hallo-68",
+      "title": "Networking",
+      "categories": [
+        "domains",
+        "network"
+      ],
+      "sourceRecordIDs": [
+        "hallo-68",
+        "topic-networking"
+      ]
+    },
+    {
+      "id": "hallo-74",
+      "title": "Cloud Security",
+      "categories": [
+        "domains",
+        "teams"
+      ],
+      "sourceRecordIDs": [
+        "hallo-74",
+        "hallo-353"
+      ]
+    },
+    {
+      "id": "hallo-87",
+      "title": "Nmap",
+      "categories": [
+        "concepts",
+        "commandProfiles",
+        "coreSources",
+        "networkTools",
+        "Official & project references"
+      ],
+      "sourceRecordIDs": [
+        "hallo-87",
+        "hallo-107",
+        "hallo-158",
+        "hallo-224",
+        "hallo-483"
+      ]
+    },
+    {
+      "id": "hallo-88",
+      "title": "Wireshark",
+      "categories": [
+        "concepts",
+        "coreSources",
+        "networkTools",
+        "Official & project references"
+      ],
+      "sourceRecordIDs": [
+        "hallo-88",
+        "hallo-157",
+        "hallo-221",
+        "hallo-482"
+      ]
+    },
+    {
+      "id": "hallo-91",
+      "title": "grep",
+      "categories": [
+        "commandProfiles",
+        "linux"
+      ],
+      "sourceRecordIDs": [
+        "hallo-91",
+        "topic-grep"
+      ]
+    },
+    {
+      "id": "hallo-94",
+      "title": "ss",
+      "categories": [
+        "commandProfiles",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-94",
+        "hallo-241"
+      ]
+    },
+    {
+      "id": "hallo-104",
+      "title": "curl",
+      "categories": [
+        "commandProfiles",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-104",
+        "hallo-238"
+      ]
+    },
+    {
+      "id": "hallo-105",
+      "title": "dig",
+      "categories": [
+        "commandProfiles",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-105",
+        "hallo-234"
+      ]
+    },
+    {
+      "id": "hallo-106",
+      "title": "nslookup",
+      "categories": [
+        "commandProfiles",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-106",
+        "hallo-235"
+      ]
+    },
+    {
+      "id": "hallo-108",
+      "title": "tcpdump",
+      "categories": [
+        "commandProfiles",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-108",
+        "hallo-223"
+      ]
+    },
+    {
+      "id": "hallo-109",
+      "title": "tshark",
+      "categories": [
+        "commandProfiles",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-109",
+        "hallo-222"
+      ]
+    },
+    {
+      "id": "hallo-111",
+      "title": "OSI Model",
+      "categories": [
+        "models"
+      ],
+      "sourceRecordIDs": [
+        "hallo-111",
+        "hallo-167"
+      ]
+    },
+    {
+      "id": "hallo-112",
+      "title": "TCP/IP Model",
+      "categories": [
+        "models"
+      ],
+      "sourceRecordIDs": [
+        "hallo-112",
+        "hallo-168"
+      ]
+    },
+    {
+      "id": "hallo-113",
+      "title": "OSI ↔ TCP/IP Mapping",
+      "categories": [
+        "models"
+      ],
+      "sourceRecordIDs": [
+        "hallo-113",
+        "hallo-169"
+      ]
+    },
+    {
+      "id": "hallo-132",
+      "title": "AppSec",
+      "categories": [
+        "securityTeams",
+        "teams"
+      ],
+      "sourceRecordIDs": [
+        "hallo-132",
+        "hallo-352"
+      ]
+    },
+    {
+      "id": "hallo-133",
+      "title": "IAM",
+      "categories": [
+        "securityTeams",
+        "teams"
+      ],
+      "sourceRecordIDs": [
+        "hallo-133",
+        "hallo-351"
+      ]
+    },
+    {
+      "id": "hallo-134",
+      "title": "Endpoint",
+      "categories": [
+        "platforms"
+      ],
+      "sourceRecordIDs": [
+        "hallo-134",
+        "hallo-135",
+        "hallo-358",
+        "hallo-359"
+      ]
+    },
+    {
+      "id": "hallo-136",
+      "title": "Network",
+      "categories": [
+        "platforms",
+        "suspicious"
+      ],
+      "sourceRecordIDs": [
+        "hallo-136",
+        "hallo-137",
+        "hallo-360",
+        "hallo-361",
+        "hallo-362",
+        "hallo-429",
+        "hallo-430",
+        "hallo-431"
+      ]
+    },
+    {
+      "id": "hallo-138",
+      "title": "Application",
+      "categories": [
+        "platforms"
+      ],
+      "sourceRecordIDs": [
+        "hallo-138",
+        "hallo-366",
+        "hallo-367"
+      ]
+    },
+    {
+      "id": "hallo-139",
+      "title": "Identity",
+      "categories": [
+        "platforms"
+      ],
+      "sourceRecordIDs": [
+        "hallo-139",
+        "hallo-369",
+        "hallo-370"
+      ]
+    },
+    {
+      "id": "hallo-140",
+      "title": "Cloud",
+      "categories": [
+        "platforms"
+      ],
+      "sourceRecordIDs": [
+        "hallo-140",
+        "hallo-363",
+        "hallo-364",
+        "hallo-365"
+      ]
+    },
+    {
+      "id": "hallo-141",
+      "title": "Container",
+      "categories": [
+        "platforms"
+      ],
+      "sourceRecordIDs": [
+        "hallo-141",
+        "hallo-371"
+      ]
+    },
+    {
+      "id": "hallo-142",
+      "title": "Industrial",
+      "categories": [
+        "platforms"
+      ],
+      "sourceRecordIDs": [
+        "hallo-142",
+        "hallo-373"
+      ]
+    },
+    {
+      "id": "hallo-152",
+      "title": "IETF RFC Editor",
+      "categories": [
+        "coreSources",
+        "docs"
+      ],
+      "sourceRecordIDs": [
+        "hallo-152",
+        "hallo-436"
+      ]
+    },
+    {
+      "id": "hallo-153",
+      "title": "Microsoft Learn",
+      "categories": [
+        "coreSources",
+        "docs"
+      ],
+      "sourceRecordIDs": [
+        "hallo-153",
+        "hallo-437"
+      ]
+    },
+    {
+      "id": "hallo-155",
+      "title": "Linux man-pages",
+      "categories": [
+        "coreSources",
+        "docs"
+      ],
+      "sourceRecordIDs": [
+        "hallo-155",
+        "hallo-438"
+      ]
+    },
+    {
+      "id": "hallo-160",
+      "title": "Cisco Packet Tracer",
+      "categories": [
+        "coreSources",
+        "networkTools"
+      ],
+      "sourceRecordIDs": [
+        "hallo-160",
+        "hallo-261"
+      ]
+    },
+    {
+      "id": "hallo-164",
+      "title": "OSINT Framework",
+      "categories": [
+        "coreSources",
+        "Official & project references"
+      ],
+      "sourceRecordIDs": [
+        "hallo-164",
+        "hallo-450"
+      ]
+    },
+    {
+      "id": "hallo-170",
+      "title": "HTTP",
+      "categories": [
+        "protocols",
+        "network"
+      ],
+      "sourceRecordIDs": [
+        "hallo-170",
+        "topic-http"
+      ]
+    },
+    {
+      "id": "hallo-197",
+      "title": "ICMP",
+      "categories": [
+        "protocols",
+        "network"
+      ],
+      "sourceRecordIDs": [
+        "hallo-197",
+        "topic-icmp"
+      ]
+    },
+    {
+      "id": "hallo-199",
+      "title": "DHCP",
+      "categories": [
+        "protocols",
+        "network"
+      ],
+      "sourceRecordIDs": [
+        "hallo-199",
+        "topic-dhcp"
+      ]
+    },
+    {
+      "id": "hallo-281",
+      "title": "Windows",
+      "categories": [
+        "shortcuts",
+        "powerTricks",
+        "suspicious"
+      ],
+      "sourceRecordIDs": [
+        "hallo-281",
+        "hallo-282",
+        "hallo-283",
+        "hallo-284",
+        "hallo-285",
+        "hallo-286",
+        "hallo-287",
+        "hallo-288",
+        "hallo-289",
+        "hallo-290",
+        "hallo-291",
+        "hallo-292",
+        "hallo-293",
+        "hallo-294",
+        "hallo-295",
+        "hallo-378",
+        "hallo-379",
+        "hallo-380",
+        "hallo-381",
+        "hallo-382",
+        "hallo-383",
+        "hallo-384",
+        "hallo-385",
+        "hallo-386",
+        "hallo-387",
+        "hallo-388",
+        "hallo-389",
+        "hallo-407",
+        "hallo-408",
+        "hallo-409",
+        "hallo-410",
+        "hallo-411",
+        "hallo-412",
+        "hallo-413",
+        "hallo-414",
+        "hallo-415",
+        "hallo-416"
+      ]
+    },
+    {
+      "id": "hallo-296",
+      "title": "Linux",
+      "categories": [
+        "shortcuts",
+        "powerTricks",
+        "suspicious",
+        "linux"
+      ],
+      "sourceRecordIDs": [
+        "hallo-296",
+        "hallo-297",
+        "hallo-298",
+        "hallo-299",
+        "hallo-300",
+        "hallo-301",
+        "hallo-302",
+        "hallo-303",
+        "hallo-304",
+        "hallo-305",
+        "hallo-306",
+        "hallo-307",
+        "hallo-308",
+        "hallo-309",
+        "hallo-310",
+        "hallo-390",
+        "hallo-391",
+        "hallo-392",
+        "hallo-393",
+        "hallo-394",
+        "hallo-395",
+        "hallo-396",
+        "hallo-397",
+        "hallo-398",
+        "hallo-399",
+        "hallo-417",
+        "hallo-418",
+        "hallo-419",
+        "hallo-420",
+        "hallo-421",
+        "hallo-422",
+        "hallo-423",
+        "hallo-424",
+        "hallo-425",
+        "hallo-426",
+        "hallo-427",
+        "hallo-428",
+        "topic-linux"
+      ]
+    },
+    {
+      "id": "hallo-311",
+      "title": "Browser",
+      "categories": [
+        "shortcuts",
+        "powerTricks"
+      ],
+      "sourceRecordIDs": [
+        "hallo-311",
+        "hallo-312",
+        "hallo-313",
+        "hallo-314",
+        "hallo-315",
+        "hallo-316",
+        "hallo-317",
+        "hallo-400",
+        "hallo-401",
+        "hallo-402"
+      ]
+    },
+    {
+      "id": "hallo-318",
+      "title": "VS Code",
+      "categories": [
+        "shortcuts",
+        "Official & project references"
+      ],
+      "sourceRecordIDs": [
+        "hallo-318",
+        "hallo-319",
+        "hallo-320",
+        "hallo-321",
+        "hallo-322",
+        "hallo-323",
+        "hallo-324",
+        "hallo-325",
+        "hallo-326",
+        "hallo-441"
+      ]
+    },
+    {
+      "id": "hallo-327",
+      "title": "Git",
+      "categories": [
+        "shortcuts",
+        "powerTricks",
+        "git"
+      ],
+      "sourceRecordIDs": [
+        "hallo-327",
+        "hallo-328",
+        "hallo-329",
+        "hallo-330",
+        "hallo-403",
+        "hallo-404",
+        "topic-git"
+      ]
+    },
+    {
+      "id": "hallo-374",
+      "title": "Mobile",
+      "categories": [
+        "platforms"
+      ],
+      "sourceRecordIDs": [
+        "hallo-374",
+        "hallo-375"
+      ]
+    },
+    {
+      "id": "hallo-405",
+      "title": "Cyber",
+      "categories": [
+        "powerTricks"
+      ],
+      "sourceRecordIDs": [
+        "hallo-405",
+        "hallo-406"
+      ]
+    }
+  ]
+}
