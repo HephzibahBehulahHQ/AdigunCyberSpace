@@ -59,6 +59,7 @@ jobs:
           node tests/browser/transfer-quantities.cjs
           node tests/browser/system-helpers.cjs
           node tests/browser/method-references.cjs
+          node tests/browser/ipv4-address-plan.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-public
