@@ -61,6 +61,7 @@ jobs:
           node tests/browser/method-references.cjs
           node tests/browser/ipv4-address-plan.cjs
           node tests/browser/knowledge-subjects.cjs
+          node tests/browser/security-reference-notes.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-public

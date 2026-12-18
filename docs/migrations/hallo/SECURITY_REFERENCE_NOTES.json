@@ -1,0 +1,112 @@
+{
+  "sourceNature": "Historical generic note/checklist titles are replaced with actual topic-specific review guidance, not calculator or scanner execution.",
+  "sourceNames": 10,
+  "sourceRows": 10,
+  "newAnalysisModes": 0,
+  "analysisModes": 22,
+  "originalKnowledgeRecordsModified": 0,
+  "knowledgeRecords": 624,
+  "knowledgeSubjects": 416,
+  "records": [
+    {
+      "sourceName": "Security Header Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-headers",
+      "methodId": "review-security-header-checklist",
+      "kind": "reference-only",
+      "scope": "Manual response and browser review. This entry does not fetch or scan a website."
+    },
+    {
+      "sourceName": "CSRF Token Notes",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-csrf",
+      "methodId": "review-csrf-token-notes",
+      "kind": "reference-only",
+      "scope": "Design notes, not a token generator or a claim that the current application is protected."
+    },
+    {
+      "sourceName": "Authentication Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-auth",
+      "methodId": "review-authentication-checklist",
+      "kind": "reference-only",
+      "scope": "Manual design review. The linked exercise analyses fictional denied-login events; it does not configure accounts."
+    },
+    {
+      "sourceName": "Authorization Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-authorization",
+      "methodId": "review-authorization-checklist",
+      "kind": "reference-only",
+      "scope": "Manual policy review. The linked browser lab models object ownership only."
+    },
+    {
+      "sourceName": "Session Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-session",
+      "methodId": "review-session-checklist",
+      "kind": "reference-only",
+      "scope": "Manual review; the linked lab is an isolated expiry/revocation model, not an account-service configuration tool."
+    },
+    {
+      "sourceName": "MFA Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-mfa",
+      "methodId": "review-mfa-checklist",
+      "kind": "reference-only",
+      "scope": "Reference guidance only. This reader does not enrol or verify an MFA factor."
+    },
+    {
+      "sourceName": "SSH Key Notes",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "hallo-2",
+      "methodId": "review-ssh-key-notes",
+      "kind": "reference-only",
+      "scope": "Documentation, not a key-upload service or an SSH client. No private key is requested."
+    },
+    {
+      "sourceName": "Container Security Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "hallo-141",
+      "methodId": "review-container-security-checklist",
+      "kind": "reference-only",
+      "scope": "Manual review. The linked local Docker lab teaches isolated network segmentation, not complete container hardening."
+    },
+    {
+      "sourceName": "Kubernetes Security Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "hallo-166",
+      "methodId": "review-kubernetes-security-checklist",
+      "kind": "reference-only",
+      "scope": "Manual checklist only. No cluster is contacted or configured by this page."
+    },
+    {
+      "sourceName": "OWASP API Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-api",
+      "methodId": "review-owasp-api-checklist",
+      "kind": "reference-only",
+      "scope": "Manual review. The linked browser exercise covers object ownership, not a complete API scan."
+    }
+  ]
+}

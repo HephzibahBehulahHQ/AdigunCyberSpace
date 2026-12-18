@@ -36,7 +36,29 @@ function showValue(host,value,depth=0){
 }
 // Organise repeated study sources under one subject; original records remain intact.
 const subjectKey=value=>String(value).normalize('NFKC').trim().toLocaleLowerCase('en').replace(/\s+/gu,' ');
-export function knowledgeSubjects(records){
+export function studyPracticeURL(practice){
+ if(!practice)return null;
+ if(practice.view==='home-lab'&&practice.caseNumber===undefined)return '#studio/home-lab';
+ if(!['soc','systems','web-security','dfir'].includes(practice.view)||!Number.isInteger(practice.caseNumber)||practice.caseNumber<1||practice.caseNumber>100000)throw Error('Unsupported study practice');
+ return '#studio/'+practice.view+'/'+practice.caseNumber;
+}
+export function validateStudyNotes(notes,records){
+ if(!Array.isArray(notes))throw Error('Study notes must be a list');const ids=new Set(),targets=new Set(records.map(r=>r.id));
+ for(const note of notes){
+  if(!note?.id||ids.has(note.id)||!targets.has(note.nativeReferenceId)||note.kind!=='reference-only'||note.language!=='en'||!note.sourceName||!note.summary||!note.scope||!Array.isArray(note.steps)||note.steps.length<3||note.steps.some(s=>typeof s!=='string'||!s.trim()))throw Error('Invalid study note');
+  ids.add(note.id);const url=new URL(note.sourceURL);if(url.protocol!=='https:'||url.username||url.password)throw Error('Invalid study source');
+  if(note.practice){studyPracticeURL(note.practice);if(typeof note.practice.label!=='string'||note.practice.label.split('|').length!==4)throw Error('Practice needs four labels');}
+ }
+ return notes;
+}
+let studyNotesPromise;
+export function loadStudyNotes(){return studyNotesPromise??=fetch('./reference-notes.json').then(r=>{if(!r.ok)throw Error('Study notes unavailable');return r.json()}).then(data=>data.notes).catch(error=>{studyNotesPromise=null;throw error})}
+const studyWords={en:['Study notes · English sources','Manual review guidance. Practice links open the stated training model.','Study notes are unavailable. Existing sources remain available.'],de:['Lernnotizen · englische Quellen','Anleitung zur manuellen Prüfung. Übungslinks öffnen das angegebene Trainingsmodell.','Lernnotizen sind nicht verfügbar. Vorhandene Quellen bleiben verfügbar.'],yo:['Àkọsílẹ̀ ẹ̀kọ́ · orísun Gẹ̀ẹ́sì','Ìtọ́sọ́nà àyẹ̀wò ọwọ́. Àwọn ìjápọ̀ ṣí àwòṣe ìdánilẹ́kọ̀ọ́ tí a sọ.','Àkọsílẹ̀ ẹ̀kọ́ kò sí. Àwọn orísun tó wà ṣì lè ṣí.'],pcm:['Study notes · English sources','Na manual review guide. Practice links open the training model wey dem name.','Study notes no available. Existing sources still dey.']};
+function appendStudyNotes(host,notes,locale){
+ if(!notes.length)return;const copy=studyWords[locale]||studyWords.en,section=node('section');section.className='study-notes';section.append(node('h3',copy[0]),node('p',copy[1]));
+ for(const note of notes){const article=node('article');article.className='study-note';article.lang='en';article.dataset.studyNote=note.id;article.append(node('h4',note.sourceName),node('p',note.summary));const steps=node('ol');for(const step of note.steps)steps.append(node('li',step));article.append(steps,node('p',note.scope));showValue(article,note.sourceURL);if(note.practice){const link=node('a',pick(note.practice.label,locale));link.href=studyPracticeURL(note.practice);link.className='study-practice';link.dataset.studyPractice=note.id;link.lang=locale;article.append(link)}section.append(article)}host.append(section);
+}
+export function knowledgeSubjects(records,notes=[]){
  const groups=new Map(),ids=new Set();
  for(const record of records){
   if(!record?.id||!record.title||ids.has(record.id))throw Error('Knowledge record needs a unique identity and title');
@@ -48,9 +70,10 @@ export function knowledgeSubjects(records){
   const group=groups.get(key);group.records.push(record);
   if(!group.categories.includes(record.category))group.categories.push(record.category);
  }
+ const byRecord=new Map([...groups.values()].flatMap(group=>group.records.map(r=>[r.id,group])));for(const group of groups.values())group.notes=[];for(const note of validateStudyNotes(notes,records))byRecord.get(note.nativeReferenceId).notes.push(note);
  return [...groups.values()];
 }
-const subjectText=subject=>subjectKey(JSON.stringify(subject.records.map(r=>[r.title,r.summary,r.details])));
+const subjectText=subject=>subjectKey(JSON.stringify([subject.records.map(r=>[r.title,r.summary,r.details]),subject.notes||[]]));
 export function relatedKnowledge(subjects,query,{excludeId=null,limit=8}={}){
  if(!Number.isInteger(limit)||limit<1||limit>40)throw Error('Related subject limit must be 1–40');
  const q=subjectKey(query).slice(0,512);if(!q)return [];
@@ -72,14 +95,15 @@ const subjectWords={
 };
 export async function renderKnowledge(root,locale='en'){
  const copy=localeCopy(locale),labels=subjectWords[locale]||subjectWords.en,heading=node('h1',copy[7]);root.replaceChildren(heading);let records;try{records=await loadKnowledge()}catch(e){if(root.contains(heading))root.append(node('p',e.message));return}if(!root.contains(heading))return;
- const subjects=knowledgeSubjects(records),filters=node('div'),search=node('input'),category=node('select'),list=node('div'),detail=node('section'),pager=node('div'),previous=node('button',copy[9]),next=node('button',copy[10]),count=node('p');let page=0,selected=null;
+ let studyNotes=[];try{studyNotes=validateStudyNotes(await loadStudyNotes(),records)}catch{if(root.contains(heading)){const warning=node('p',(studyWords[locale]||studyWords.en)[2]);warning.className='study-notes-warning';warning.setAttribute('role','status');root.append(warning)}}if(!root.contains(heading))return;
+ const subjects=knowledgeSubjects(records,studyNotes),filters=node('div'),search=node('input'),category=node('select'),list=node('div'),detail=node('section'),pager=node('div'),previous=node('button',copy[9]),next=node('button',copy[10]),count=node('p');let page=0,selected=null;
  filters.className='filters';search.type='search';search.placeholder=copy[7];search.setAttribute('aria-label',copy[7]);category.setAttribute('aria-label',copy[8]);const all=node('option',copy[8]);all.value='';category.append(all);
  for(const name of [...new Set(records.map(x=>x.category))].sort()){const o=node('option',name);o.value=name;category.append(o)}list.className='retained-records';detail.className='activity retained-detail';detail.id='knowledge-detail';detail.tabIndex=-1;pager.className='filters';count.setAttribute('role','status');
  function open(subject){
-  selected=subject.id;detail.dataset.subjectId=subject.id;const q=subjectKey(search.value),record=subject.records.find(r=>q&&subjectKey(JSON.stringify([r.title,r.summary,r.details])).includes(q))||subject.records.find(r=>r.category===category.value)||subject.records[0];detail.replaceChildren(node('h2',subject.title),node('p',record.summary));showValue(detail,record.details);
+  selected=subject.id;detail.dataset.subjectId=subject.id;const q=subjectKey(search.value),record=subject.records.find(r=>q&&subjectKey(JSON.stringify([r.title,r.summary,r.details])).includes(q))||subject.records.find(r=>r.category===category.value)||subject.records[0];detail.replaceChildren(node('h2',subject.title),node('p',record.summary));appendStudyNotes(detail,subject.notes,locale);showValue(detail,record.details);
   detail.append(node('p',copy[12]+': '+(referenceLabels[locale]||referenceLabels.en)),node('p',labels[1]+': '+subject.records.length));
   if(subject.records.length>1){const notes=node('details');notes.className='knowledge-source-notes';notes.append(node('summary',labels[2]+' ('+(subject.records.length-1)+')'));for(const variant of subject.records.filter(r=>r.id!==record.id)){const section=node('section');section.dataset.sourceRecordId=variant.id;section.append(node('h3',variant.title+' · '+variant.category),node('p',variant.summary));showValue(section,variant.details);notes.append(section)}detail.append(notes)}
-  const save=node('button',copy[3]);save.onclick=()=>exportResult('cyberspace-reference.json',{kind:'knowledge-subject',id:subject.id,title:subject.title,sourceRecords:subject.records});detail.append(save);
+  const save=node('button',copy[3]);save.onclick=()=>exportResult('cyberspace-reference.json',{kind:'knowledge-subject',id:subject.id,title:subject.title,sourceRecords:subject.records,studyNotes:subject.notes});detail.append(save);
   const related=relatedKnowledge(subjects,search.value.trim()||subject.title,{excludeId:subject.id}),section=node('section'),links=node('div');section.className='knowledge-related';section.append(node('h3',labels[3]),node('p',labels[4]));links.className='knowledge-related-links';
   for(const target of related){const button=node('button',target.title);button.dataset.relatedSubjectId=target.id;button.setAttribute('aria-controls',detail.id);button.onclick=()=>open(target);links.append(button)}
   section.append(related.length?links:node('p',labels[5]));detail.append(section);detail.focus({preventScroll:true});detail.scrollIntoView({block:'nearest'});
