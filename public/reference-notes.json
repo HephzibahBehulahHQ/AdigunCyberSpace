@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "kind": "reference-only",
+  "notes": [
+    {
+      "id": "review-security-header-checklist",
+      "sourceName": "Security Header Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-headers",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Review response headers in the context of the application and its browser behaviour.",
+      "steps": [
+        "Check Content-Security-Policy against the resources the page actually needs; use reporting before enforcing a new policy.",
+        "Review frame-ancestors for framing policy and X-Content-Type-Options: nosniff for supported responses.",
+        "Review HSTS only on an HTTPS deployment whose affected hosts can remain HTTPS; understand includeSubDomains before using it.",
+        "Review Referrer-Policy and Permissions-Policy for the site’s actual data and feature needs.",
+        "Check session cookies separately for Secure, HttpOnly and an appropriate SameSite policy; one header does not prove security."
+      ],
+      "scope": "Manual response and browser review. This entry does not fetch or scan a website.",
+      "sourceURL": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+    },
+    {
+      "id": "review-csrf-token-notes",
+      "sourceName": "CSRF Token Notes",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-csrf",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "CSRF protection binds a state-changing request to the intended authenticated interaction.",
+      "steps": [
+        "Identify state-changing endpoints and the credentials a browser sends automatically.",
+        "For a synchronizer-token design, generate an unpredictable token server-side and bind it to the appropriate session.",
+        "Validate the token on the server before the action; reject missing or invalid values.",
+        "Keep tokens out of URLs and logs; assess SameSite, Origin/Referer checks and framework protections as complementary controls.",
+        "Review XSS separately: script execution in the trusted origin can defeat many CSRF protections."
+      ],
+      "scope": "Design notes, not a token generator or a claim that the current application is protected.",
+      "sourceURL": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "id": "review-authentication-checklist",
+      "sourceName": "Authentication Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-auth",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Review identity verification separately from what a verified identity may access.",
+      "steps": [
+        "Document the supported sign-in, recovery and account lifecycle flows.",
+        "Use appropriate password storage and protect credentials in transit.",
+        "Review enumeration-resistant responses, retry controls and monitoring of failed authentication.",
+        "Assess MFA and recovery strength together; a weaker recovery path can undermine stronger sign-in.",
+        "Preserve relevant authentication events without logging passwords, tokens or private recovery material."
+      ],
+      "scope": "Manual design review. The linked exercise analyses fictional denied-login events; it does not configure accounts.",
+      "sourceURL": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "practice": {
+        "view": "soc",
+        "caseNumber": 1,
+        "label": "Investigate login events|Anmeldeereignisse untersuchen|Ṣàyẹ̀wò ìṣẹ̀lẹ̀ ìwọlé|Investigate login events"
+      }
+    },
+    {
+      "id": "review-authorization-checklist",
+      "sourceName": "Authorization Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-authorization",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Check permission for the requested action and object on every relevant server request.",
+      "steps": [
+        "Define who may perform each action on each resource, including ownership and tenant boundaries.",
+        "Deny by default and apply least privilege.",
+        "Enforce object-level and function-level checks on the server; hidden interface controls are insufficient.",
+        "Test both permitted requests and cross-user or cross-tenant denials.",
+        "Review privileged changes and denial events without exposing another user’s private object."
+      ],
+      "scope": "Manual policy review. The linked browser lab models object ownership only.",
+      "sourceURL": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "practice": {
+        "view": "web-security",
+        "caseNumber": 1,
+        "label": "Practise object ownership|Objekteigentum üben|Ṣe àdánwò ẹni tó ni nkan|Practise object ownership"
+      }
+    },
+    {
+      "id": "review-session-checklist",
+      "sourceName": "Session Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-session",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Review session creation, transport, expiry and revocation as a connected lifecycle.",
+      "steps": [
+        "Use unpredictable session identifiers and rotate them at relevant authentication or privilege transitions.",
+        "Apply appropriate cookie controls and avoid session identifiers in URLs.",
+        "Enforce inactivity and absolute deadlines on the server, not just in a browser countdown.",
+        "Revoke sessions on sign-out and other defined security events.",
+        "Test expired and revoked sessions, replay attempts and concurrent requests; protect saved work without granting expired access."
+      ],
+      "scope": "Manual review; the linked lab is an isolated expiry/revocation model, not an account-service configuration tool.",
+      "sourceURL": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "practice": {
+        "view": "web-security",
+        "caseNumber": 2,
+        "label": "Test expiry and revocation|Ablauf und Widerruf prüfen|Ṣàyẹ̀wò ìparí àti ìfagilé|Test expiry and revocation"
+      }
+    },
+    {
+      "id": "review-mfa-checklist",
+      "sourceName": "MFA Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-mfa",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Assess factor independence, enrolment and recovery rather than counting consecutive prompts.",
+      "steps": [
+        "Distinguish knowledge, possession and inherence factors; two knowledge prompts are not independent factors.",
+        "Prefer phishing-resistant authentication where appropriate and supported.",
+        "Protect enrolment, factor replacement and removal with suitable reauthentication.",
+        "Review recovery codes and support-assisted recovery as part of the authentication boundary.",
+        "Test lost-factor and suspected-compromise procedures; never record a private key or recovery secret in ordinary logs."
+      ],
+      "scope": "Reference guidance only. This reader does not enrol or verify an MFA factor.",
+      "sourceURL": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
+    },
+    {
+      "id": "review-ssh-key-notes",
+      "sourceName": "SSH Key Notes",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "hallo-2",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Separate client identity keys from the server host key you use to verify the destination.",
+      "steps": [
+        "Keep private keys private and protect them with suitable local permissions and, where appropriate, a passphrase or hardware-backed storage.",
+        "Verify server host-key fingerprints through a trusted channel before accepting a new or changed host key.",
+        "Install only the intended public key on the authorised account and remove obsolete access.",
+        "Review agent forwarding and key reuse; forwarding a credential capability is a separate trust decision.",
+        "Document key rotation and recovery using the SSH implementation’s current manual."
+      ],
+      "scope": "Documentation, not a key-upload service or an SSH client. No private key is requested.",
+      "sourceURL": "https://www.openssh.com/manual.html"
+    },
+    {
+      "id": "review-container-security-checklist",
+      "sourceName": "Container Security Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "hallo-141",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Review the image, runtime permissions and network boundary together.",
+      "steps": [
+        "Use a maintained image source and track the deployed image version or digest.",
+        "Run with the privileges the workload actually needs; assess user identity, capabilities and writable paths.",
+        "Avoid unnecessary host mounts, host networking and access to a container runtime socket.",
+        "Keep secrets out of images and ordinary logs; expose only required services.",
+        "Define resource limits, update and reset procedures, then verify the intended network policy."
+      ],
+      "scope": "Manual review. The linked local Docker lab teaches isolated network segmentation, not complete container hardening.",
+      "sourceURL": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+      "practice": {
+        "view": "home-lab",
+        "label": "Open the isolated local lab|Isoliertes lokales Labor öffnen|Ṣí yàrá àdánwò lórí ẹ̀rọ|Open isolated local lab"
+      }
+    },
+    {
+      "id": "review-kubernetes-security-checklist",
+      "sourceName": "Kubernetes Security Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "hallo-166",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Review cluster access and workload settings against the actual deployment.",
+      "steps": [
+        "Apply least-privilege RBAC and review service-account use.",
+        "Assess workload security contexts, privilege escalation and host namespace or mount access.",
+        "Review secret access, admission policy and the controls appropriate for the cluster version.",
+        "Check network policy enforcement with the installed network implementation; a policy object alone is not proof of enforcement.",
+        "Maintain components and images, preserve useful audit events, and test recovery procedures."
+      ],
+      "scope": "Manual checklist only. No cluster is contacted or configured by this page.",
+      "sourceURL": "https://kubernetes.io/docs/concepts/security/security-checklist/"
+    },
+    {
+      "id": "review-owasp-api-checklist",
+      "sourceName": "OWASP API Checklist",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "nativeReferenceId": "topic-api",
+      "kind": "reference-only",
+      "language": "en",
+      "summary": "Review each API operation’s identity, object and data boundaries.",
+      "steps": [
+        "Enforce object-level authorisation for the requested resource and caller.",
+        "Check function-level permissions and avoid accepting privileged fields solely because a client submitted them.",
+        "Validate inputs and responses and expose only the intended object properties.",
+        "Review authentication, resource-consumption limits and sensitive business-flow abuse.",
+        "Maintain an API inventory and review configuration and third-party API consumption."
+      ],
+      "scope": "Manual review. The linked browser exercise covers object ownership, not a complete API scan.",
+      "sourceURL": "https://owasp.org/www-project-api-security/",
+      "practice": {
+        "view": "web-security",
+        "caseNumber": 1,
+        "label": "Practise API object access|API-Objektzugriff üben|Ṣe àdánwò àṣẹ nkan API|Practise API object access"
+      }
+    }
+  ]
+}
