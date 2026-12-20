@@ -17,6 +17,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/workflows/public-labs.yml
             /public/
             /scripts/
             /tests/
@@ -79,6 +80,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/workflows/public-labs.yml
             /home-labs/
       - uses: actions/setup-python@v5
         with:
