@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 const source=await readFile(new URL('../app/guided-learning.js',import.meta.url),'utf8');
-const {COURSES,gradeCheckpoint}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const {COURSES,gradeCheckpoint}=await import(new URL('../app/guided-learning.js',import.meta.url));
 test('original courses have unique checkpoint IDs, distinct answer choices and supported sources',()=>{
  const ids=new Set();assert.equal(COURSES.length,3);
  for(const c of COURSES){assert.equal(c.lessons.length,3);for(const l of c.lessons){assert.ok(!ids.has(l.id));ids.add(l.id);assert.equal(new Set(l.options).size,3);assert.ok(l.explanation&&l.evidence&&l.feedback);assert.equal(new URL(l.source).protocol,'https:');assert.ok(l.answer>=0&&l.answer<3);}}

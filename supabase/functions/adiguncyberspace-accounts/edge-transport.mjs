@@ -4,9 +4,10 @@ export const PROVIDER_ORIGIN = 'https://fqcbfnktdvqojyezxeis.supabase.co';
 const SLUG = 'adiguncyberspace-accounts';
 const COOKIE_PREFIX = '__Host-adiguncyberspace-';
 const TICKETS = Object.freeze({challenge:'account', trial:'trial', session:'session'});
-const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets']);
-const SEALED = /^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1024}$/;
-const MAX = 16384;
+const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets','action','projectId','expectedVersion','title','payload']);
+const SEALED = /^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,8192}$/;
+const MAX = 512 * 1024;
+const ACCOUNT_MAX = 16384;
 async function readJSON(request) {
   const reader = request.body?.getReader(); if (!reader) throw Error('body');
   const chunks = []; let length = 0;
@@ -19,6 +20,7 @@ async function readJSON(request) {
   const bytes = new Uint8Array(length); let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk,offset); offset += chunk.byteLength; }
   const value = JSON.parse(new TextDecoder().decode(bytes));
+  if(value?.step!=='projects'&&length>ACCOUNT_MAX)throw Error('body');
   if (!value || Array.isArray(value) || typeof value !== 'object' || Object.keys(value).some(k => !FIELDS.has(k))) throw Error('body');
   return value;
 }
@@ -67,7 +69,7 @@ export function createEdgeAccountHandler({core, env}) {
           // Conservative global product throttle; never trust a caller-provided IP.
           'CF-Connecting-IP':'edge-global'}, body:JSON.stringify(body)});
       const result = await core.fetch(internal,env);
-      if (![200,400,401,403,409,415,429,503].includes(result.status)) throw Error('response');
+      if (![200,400,401,403,404,409,415,429,503].includes(result.status)) throw Error('response');
       const payload = await result.json(); const updates = {};
       if (typeof result.headers.getSetCookie !== 'function') throw Error('response');
       for (const cookie of result.headers.getSetCookie()) {

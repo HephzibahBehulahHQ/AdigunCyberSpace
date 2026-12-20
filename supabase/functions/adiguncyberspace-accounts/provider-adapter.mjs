@@ -1,7 +1,7 @@
 // Server-only adapter; no credential is returned in a browser response.
 const PROVIDER = 'https://fqcbfnktdvqojyezxeis.supabase.co';
 const ALLOWED = new Set(['adiguncyberspace_guest_trial_status','adiguncyberspace_account_rate_limit']);
-export function productServerEnvironment({providerURL, publicKey, accountSecret, workerProof, fetcher=fetch}) {
+export function productServerEnvironment({providerURL, publicKey, accountSecret, workerProof, privateStorageEnabled=false, fetcher=fetch}) {
   if (providerURL !== PROVIDER || typeof publicKey !== 'string' || !publicKey ||
     !/^[a-f0-9]{72}$/.test(accountSecret || '') || !/^[a-f0-9]{72}$/.test(workerProof || ''))
     throw Error('PRODUCT_ACCOUNT_SERVER_CONFIGURATION_REQUIRED');
@@ -12,7 +12,7 @@ export function productServerEnvironment({providerURL, publicKey, accountSecret,
     if(!response.ok)throw Error('PRODUCT_ACCOUNT_PROVIDER_UNAVAILABLE');
     return response.json();
   }
-  return {SUPABASE_URL:PROVIDER,SUPABASE_PUBLISHABLE_KEY:publicKey,ACCOUNT_SECRET:accountSecret,ACCOUNT_RPC_PROOF:workerProof,
+  return {SUPABASE_URL:PROVIDER,SUPABASE_PUBLISHABLE_KEY:publicKey,ACCOUNT_SECRET:accountSecret,ACCOUNT_RPC_PROOF:workerProof,PRIVATE_STORAGE_ENABLED:privateStorageEnabled===true,
     ACCOUNT_LIMITER:{async limit({key}){return {success:(await rpc('adiguncyberspace_account_rate_limit',{bucket_name:key}))===true};}},
     GUEST_TRIALS:{read:key=>rpc('adiguncyberspace_guest_trial_status',{installation_key:key,allow_start:false}),
       claim:key=>rpc('adiguncyberspace_guest_trial_status',{installation_key:key,allow_start:true})}};

@@ -63,6 +63,9 @@ jobs:
           node tests/browser/ipv4-address-plan.cjs
           node tests/browser/knowledge-subjects.cjs
           node tests/browser/security-reference-notes.cjs
+          export CYBER_ACCOUNT_TEST_ORIGIN="http://127.0.0.1:33461"
+          node tests/browser/product-account-popup.cjs
+          node tests/browser/private-progress-profile.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-public

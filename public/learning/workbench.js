@@ -1,3 +1,4 @@
+import {readDevice,writeDevice} from './progress-ownership.js';
 // Load the Python runtime only when a network experiment is requested.
 const simulateNetwork=(...args)=>import('./python-engine.js').then(engine=>engine.simulateNetwork(...args));
 const KEY='hephzibah-cases-v1';
@@ -6,8 +7,8 @@ const button=(text,fn)=>{const b=make('button',text);b.type='button';b.onclick=(
 const field=(text,type='text')=>{const label=make('label',text),input=make('input');input.type=type;label.append(input);return {label,input};};
 const id=()=>crypto.randomUUID().replaceAll('-','');
 const now=()=>new Date().toISOString();
-function load(){const raw=localStorage.getItem(KEY);if(!raw)return {schema:1,cases:[]};const data=JSON.parse(raw);if(data.schema!==1||!Array.isArray(data.cases))throw new Error('Unsupported saved case data; it has not been overwritten.');return data;}
-function save(c){const data=load(),old=data.cases.find(x=>x.id===c.id);if(old&&old.revision!==c.revision)throw new Error('Case changed in another session. Reopen it before saving.');const candidate={...c,revision:c.revision+1,updated:now()};if(old)data.cases[data.cases.indexOf(old)]=candidate;else data.cases.push(candidate);localStorage.setItem(KEY,JSON.stringify(data));c.revision=candidate.revision;c.updated=candidate.updated;}
+function load(){const raw=readDevice(KEY);if(!raw)return {schema:1,cases:[]};const data=JSON.parse(raw);if(data.schema!==1||!Array.isArray(data.cases))throw new Error('Unsupported saved case data; it has not been overwritten.');return data;}
+function save(c){const data=load(),old=data.cases.find(x=>x.id===c.id);if(old&&old.revision!==c.revision)throw new Error('Case changed in another session. Reopen it before saving.');const candidate={...c,revision:c.revision+1,updated:now()};if(old)data.cases[data.cases.indexOf(old)]=candidate;else data.cases.push(candidate);writeDevice(KEY,JSON.stringify(data));c.revision=candidate.revision;c.updated=candidate.updated;}
 function create(title,scope){if(!title.trim()||!scope.trim())throw new Error('Enter a title and scope');const c={schema:'hephzibah-case-v1',id:id(),title:title.slice(0,200),scope:scope.slice(0,2000),created:now(),revision:0,evidence:[],findings:[],runs:[],notes:[],conversations:[]};save(c);return c;}
 function download(name,text,type='application/json'){const url=URL.createObjectURL(new Blob([text],{type})),a=make('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function redact(value){if(Array.isArray(value))return value.map(redact);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,/password|passwd|secret|token|api.?key|authorization|credential/i.test(k)?'[REDACTED]':redact(v)]));return typeof value==='string'?value.replace(/(?:bearer\s+\S+|(?:password|secret|token|api[_-]?key)\s*[:=]\s*[^\s,;]+)/ig,'[REDACTED]'):value;}

@@ -1,3 +1,4 @@
+import {readDevice,writeDevice} from './progress-ownership.js';
 import {caseWorkspace,networkWorkspace,caseSummary} from './workbench.js';
 import {mountGuidedLearning} from './guided-learning.js';
 const root=document.querySelector('main');
@@ -6,9 +7,9 @@ const accountTools=document.createElement('details');accountTools.className='cyb
 let data,worker,sequence=0,page='home',token=0;
 const pending=new Map(),KEY='hephzibah-learning-v1';
 const empty=()=>({version:1,attempts:[],active:{},cursors:{},paths:{}});
-function load(){const raw=localStorage.getItem(KEY);if(!raw)return empty();const s=JSON.parse(raw);if(s.version!==1||!Array.isArray(s.attempts)||!s.active||!s.cursors||!s.paths)throw new Error('Saved browser data is unsupported. It has not been overwritten. Export or repair it before continuing.');return s;}
+function load(){const raw=readDevice(KEY);if(!raw)return empty();const s=JSON.parse(raw);if(s.version!==1||!Array.isArray(s.attempts)||!s.active||!s.cursors||!s.paths)throw new Error('Saved browser data is unsupported. It has not been overwritten. Export or repair it before continuing.');return s;}
 let state;
-function persist(){localStorage.setItem(KEY,JSON.stringify(state));}
+function persist(){writeDevice(KEY,JSON.stringify(state));}
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function button(text,fn,cls=''){const b=el('button',text,cls);b.type='button';b.onclick=()=>Promise.resolve().then(fn).catch(error);return b;}
 function note(text){return el('p',text,'notice');}
