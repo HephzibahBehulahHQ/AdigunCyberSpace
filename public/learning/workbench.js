@@ -1,5 +1,5 @@
-import {createOwnerDevice,ownerEpoch} from './progress-ownership.js';
-const {read:readDevice,write:writeDevice}=createOwnerDevice();function assertCurrent(epoch){if(epoch!==undefined&&ownerEpoch()!==epoch)throw Error('Account changed; reopen this workspace.');}
+import {createNativeOwnerDevice,ownerEpoch} from './progress-ownership.js';
+const {read:readDevice,write:writeDevice}=createNativeOwnerDevice();function assertCurrent(epoch){if(epoch!==undefined&&ownerEpoch()!==epoch)throw Error('Account changed; reopen this workspace.');}
 // Load the Python runtime only when a network experiment is requested.
 const simulateNetwork=(...args)=>import('./python-engine.js').then(engine=>engine.simulateNetwork(...args));
 const KEY='hephzibah-cases-v1';
