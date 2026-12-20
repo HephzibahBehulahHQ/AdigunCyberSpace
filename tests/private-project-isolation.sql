@@ -28,9 +28,11 @@ begin
  r=public.adiguncyberspace_private_projects(proof,'save',p,0,'A project','{"workspace":{"answers":[],"bookmarks":[]}}');assert r->>'version'='1','A create';
  r=public.adiguncyberspace_private_projects(proof,'read',p);assert r->>'title'='A project','A read';
  r=public.adiguncyberspace_private_projects(proof,'profile-save',null,null,null,'{"displayName":"A name","avatar":""}');assert r->>'displayName'='A name','A profile saved';
+ r=public.adiguncyberspace_private_projects(proof,'profile-save',null,null,null,jsonb_build_object('displayName','A name','avatar','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGO8st6cgYGBiYGBgYGBAQAVfwG+TQhj5gAAAABJRU5ErkJggg=='));assert r->>'avatar'='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGO8st6cgYGBiYGBgYGBAQAVfwG+TQhj5gAAAABJRU5ErkJggg==','A real PNG thumbnail stored';
+ begin perform public.adiguncyberspace_private_projects(proof,'profile-save',null,null,null,'{"displayName":"A","avatar":"data:image/svg+xml;base64,PHN2Zz4="}');raise exception 'SVG accepted';exception when invalid_parameter_value then null;end;
  perform set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","session_id":"44444444-4444-4444-8444-444444444444","is_anonymous":false}',false);
  assert public.adiguncyberspace_private_projects(proof,'list')='[]'::jsonb,'B list empty';
- r=public.adiguncyberspace_private_projects(proof,'profile-read');assert r->>'displayName'='','B profile does not show A';
+ r=public.adiguncyberspace_private_projects(proof,'profile-read');assert r->>'displayName'='','B profile does not show A';assert r->>'avatar'='','B avatar does not show A';
  begin perform 1 from adiguncyberspace_private.user_profiles;raise exception 'Direct profile table allowed';exception when insufficient_privilege then null;end;
  assert public.adiguncyberspace_private_projects(proof,'read',p) is null,'B direct read denied';
  r=public.adiguncyberspace_private_projects(proof,'save',p,1,'B overwrites A','{}');assert r->>'conflict'='true','B cannot overwrite A';
@@ -46,4 +48,4 @@ delete from adiguncyberspace_private.verified_sessions where user_id='11111111-1
 set role authenticated;
 do $$begin begin perform public.adiguncyberspace_private_projects(repeat('p',72),'list');raise exception 'Revoked session allowed';exception when insufficient_privilege then null;end;end $$;
 reset role;
-select 'PASS: actual PostgreSQL ACL, A/B direct IDs/CRUD, revisions and revoked-session denial' as result;
+select 'PASS: actual PostgreSQL ACL, A/B direct IDs/CRUD/profile/image isolation, revisions and revoked-session denial' as result;

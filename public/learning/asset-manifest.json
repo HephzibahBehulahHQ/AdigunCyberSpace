@@ -1,17 +1,18 @@
 {
-  "digest": "6f6252af58e43dfa",
+  "digest": "efca3e24292bdc82",
   "sha256": {
-    "app.js": "6c72780588556eee78032602139151f2548ddce9f1d15fbafad28e0644013491",
-    "data.json": "73b95075da08731c848333664c260d22b83d74ded33a3226f008e77218790135",
+    "app.js": "c5055603df2bcc4142261f70e76e3ae88d9012f1947d22b2f926c43068ba806a",
+    "data.json": "0569c3f9c41ebe649af10a7c49226298de5c71e9a9dbb07288045568e2f6c3cb",
     "embed-bridge.js": "e8f3108c4a1bed9ea67022bcf0725230ea8f346a632e088d6ffc1fbb98ad6124",
-    "guided-learning.js": "4a19820518f65e068a361164e810440e6da4ef0141e7874c7e436af447e13995",
+    "guided-learning.js": "5fc8346800a07050fd8b11e7ebfc19af7338dd95a0a929ed57d0740c80ac8065",
     "icon-192.png": "6ea671797e4939a905184ebd72a0337f54c167e407f7e69c5b2ccbf3fe83a555",
     "icon-512.png": "3a362acec31523fff927f2260d9287429759e760cfb6278eff14df590c3cc93e",
     "icon.svg": "adcd5a63086f0527b3d8f1296c229e94f7014d8b2b4b9075886690e45f68b6c3",
     "index.html": "3f6ce620b0ef52c82f7268efedd813e5d0bf73ec83fdeedd95c3d9558610b5a5",
     "manifest.webmanifest": "c86d8d3b1b0107d6e3a2a8cf28aca9b8820d9a97a0edd27afc8f4071f0561352",
+    "native-entry-policy.js": "fd8f30a868df139c9702be678380454256ce65522e3ae49ca600b932bc9f8c67",
     "network_lab.py": "d3c8e47c4c2166a4e8634597970302b81eb0dd0bf5736b06bcc2311b798d3d64",
-    "progress-ownership.js": "d97cd4816340e2b4947df388e07c8b7864e206449f72ce7ddee308b8ebc4524e",
+    "progress-ownership.js": "39faa93248dfc9374002ceb726ca6962fa0440156f978763ea8af3cba20e5a2f",
     "python-engine.js": "4f72f5f3530959d9674b5800888e0f4096412f974c3b8be719d9d22f3d1a9c5f",
     "runtime/LICENSE-pyodide.txt": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
     "runtime/LICENSE-python.txt": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
@@ -27,7 +28,7 @@
     "start.js": "b505c5e025565837729e7dd2cd444a882c81df88593f8717dac5d0c037396f2e",
     "style.css": "903cf02ad9a072ff5b6c50a2911cdbd42db0bcb888b8b8181c50817bcd561f21",
     "workbench.css": "1d357610cac61d8ef6df9988fec9f91cc492eb9c078fe95564e644772804b866",
-    "workbench.js": "82a4a93459a88aeb5c126d6eb8cfbba990da8b06d1262a11af1486579e5044e8",
-    "sw.js": "bdbd84bc1c8303517ed43ca3556bcab72a9d5d626ba3e5491c8eb080c8b30521"
+    "workbench.js": "02e204b068dd0fb8b6fe436208421b410660ba9e25fb69344f86c97c8be29fbf",
+    "sw.js": "6fbffe9b3985cd3b0f6e8ef003d089fad0defb2fe5c1a2cb1c31d22b67d635b1"
   }
 }
