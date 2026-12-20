@@ -203,8 +203,8 @@ async function verify(body, request, env, origin) {
     return reply(401, { error: "invalid-or-expired-email-code" });
   const session = await checked.json();
   if (
-    !session?.access_token ||
-    !session.refresh_token ||
+    typeof session?.access_token !== "string" || !session.access_token || session.access_token.length>6000 ||
+    typeof session.refresh_token !== "string" || !session.refresh_token ||
     !session.user?.email_confirmed_at ||
     session.user.is_anonymous ||
     session.user.email?.toLowerCase() !== challenge.email

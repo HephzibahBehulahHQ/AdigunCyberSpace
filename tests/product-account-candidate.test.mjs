@@ -12,7 +12,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 const post=(handler,body)=>handler(new Request(endpoint,{method:'POST',headers:{Origin:PRODUCT_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify(body)}));
 test('identity candidate core and opaque transport are pinned; original account SQL remains unchanged',async()=>{
  for(const [path,expected]of [
- ['supabase/functions/adiguncyberspace-accounts/account-core.mjs','99c273d7fa036bc852f7588949ed992d7577e9126cd4bd2785a3a2588b6e0b2b'],
+ ['supabase/functions/adiguncyberspace-accounts/account-core.mjs','a8dc8dbb796c74670e092b1e460aa408a422bdf61b6bcc85171be82958eaafcb'],
  ['supabase/functions/adiguncyberspace-accounts/edge-transport.mjs','13c131a8b3339659844077944ff9d3a6a1ba2dbf18b8c6eacba4be5912030a58'],
  ['supabase/migrations/20261213000200_adiguncyberspace_product_accounts.sql','6c863141501c058011fe27245e71e43337a1a0dadc7b18bdf6855bcea7993f2c']])
   assert.equal(hash((await read(path)).replaceAll('adiguncyberspace','adigunoscilloscope')),expected);
