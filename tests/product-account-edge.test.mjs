@@ -58,7 +58,7 @@ test('native product password plus email verification issues a real session; it 
     if(url.pathname==='/auth/v1/logout'){assert.equal(url.search,'?scope=local');checks++;return new Response(null,{status:204});}
     if(url.pathname==='/auth/v1/user')return Response.json({id:'11111111-1111-4111-8111-111111111111',email_confirmed_at:'2026-01-01'});
     if(url.pathname==='/auth/v1/otp'){sends++;return Response.json({});}
-    if(url.pathname==='/auth/v1/verify')return Response.json({access_token:'synthetic-provider-access',refresh_token:'synthetic-refresh',user:{id:'11111111-1111-4111-8111-111111111111',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}});
+    if(url.pathname==='/auth/v1/verify')return Response.json({access_token:'synthetic-provider-access',expires_at:Math.floor(Date.now()/1000)+43200,refresh_token:'synthetic-refresh',user:{id:'11111111-1111-4111-8111-111111111111',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}});
     assert.equal(url.hostname,'fqcbfnktdvqojyezxeis.supabase.co');assert.ok(url.pathname.startsWith('/rest/v1/rpc/adiguncyberspace_'));assert.equal(payload.worker_proof,'test-only-proof');checks++;return Response.json(true);
   });
   try{
@@ -109,4 +109,15 @@ test('clock-delayed and missing DB lease responses cannot be synthesized from a 
  const f=fixture(),first=await f.post({step:'guest',allowStart:true,installationId});const tickets={trial:first.data.ticketUpdates.trial};
  f.env.GUEST_TRIALS.read=async()=>null;assert.equal((await f.post({step:'guest',tickets})).response.status,503);
  const g=fixture();g.env.GUEST_TRIALS.claim=async()=>({startedAt:2000,expiresAt:242000,serverNow:1999});assert.equal((await g.post({step:'guest',allowStart:true,installationId})).response.status,503);
+});
+
+
+test('new private identity deadline never exceeds numeric provider expiry and missing/expired metadata cannot issue a session',async()=>{
+ for(const expiry of [Math.floor(Date.now()/1000)+90,Math.floor(Date.now()/1000)+43200,undefined,null,'4102444800',Infinity,1]){
+  const f=fixture();let identityStatus=200;const stub=mock.method(globalThis,'fetch',async url=>url.pathname==='/auth/v1/user'?Response.json(identityStatus===200?{id:'11111111-1111-4111-8111-111111111111',email_confirmed_at:'confirmed'}:{},{status:identityStatus,headers:identityStatus===429?{'Retry-After':'17'}:{}}):url.pathname==='/auth/v1/otp'?Response.json({}):url.pathname==='/auth/v1/verify'?Response.json({access_token:'provider-expiry-fixture',refresh_token:'provider-refresh-fixture',expires_at:expiry,user:{id:'11111111-1111-4111-8111-111111111111',email:'synthetic@example.test',email_confirmed_at:'confirmed'}}):Response.json(true));
+  try{const first=await f.post({step:'begin',mode:'sign-in',email:'synthetic@example.test',password:'Synthetic fixture password'});const result=await f.post({step:'verify',code:'123456',tickets:{challenge:first.data.ticketUpdates.challenge}});
+   if(Number.isSafeInteger(expiry)&&expiry*1000>Date.now()){assert.equal(result.response.status,200);assert(result.data.expiresAt<=expiry*1000);assert(result.data.remainingMs>0&&result.data.remainingMs<=8*60*60*1000);assert.equal(result.data.remainingMs,result.data.expiresAt-result.data.serverNow);assert(result.data.ticketUpdates.session);assert(!JSON.stringify(result.data).includes('provider-expiry-fixture'));const tickets={session:result.data.ticketUpdates.session};const restored=await f.post({step:'guest',tickets});assert.equal(restored.response.status,200);assert(restored.data.expiresAt<=expiry*1000);identityStatus=503;const retry=await f.post({step:'guest',tickets});assert.equal(retry.response.status,503);assert.equal(retry.data.ticketUpdates.session,undefined);identityStatus=429;const limited=await f.post({step:'guest',tickets});assert.equal(limited.response.status,429);assert.equal(limited.response.headers.get('Retry-After'),'17');assert.equal(limited.response.headers.get('Access-Control-Expose-Headers'),'Retry-After');assert.equal(limited.data.ticketUpdates.session,undefined);identityStatus=401;const revoked=await f.post({step:'guest',tickets});assert.equal(revoked.response.status,401);assert.equal(revoked.data.ticketUpdates.session,null);}
+   else{assert.equal(result.response.status,401);assert.equal(result.data.ticketUpdates.session,null);assert.equal(result.data.userId,undefined);}
+  }finally{stub.mock.restore();}
+ }
 });
