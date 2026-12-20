@@ -4,7 +4,7 @@ import {retryDelay,accountRequest} from '../public/account-client.mjs';
 test('provider Retry-After uses real delta/date and never invents a cooldown',()=>{
  assert.equal(retryDelay(new Response('',{headers:{'Retry-After':'17'}})),17000);
  assert.equal(retryDelay(new Response('',{headers:{'Retry-After':'Wed, 01 Jan 2031 00:01:00 GMT'}}),Date.parse('Wed, 01 Jan 2031 00:00:00 GMT')),60000);
- assert.equal(retryDelay(new Response('')),null);assert.equal(retryDelay(new Response('',{headers:{'Retry-After':'unknown'}})),null);
+ assert.equal(retryDelay(new Response('',{headers:{'Retry-After':'999999999999999999999999999999'}})),null);assert.equal(retryDelay(new Response('',{headers:{'Retry-After':'-1'}})),null);assert.equal(retryDelay(new Response('')),null);assert.equal(retryDelay(new Response('',{headers:{'Retry-After':'unknown'}})),null);
 });
 test('duplicate in-flight requests do not cause duplicate provider mail attempts',async()=>{
  let resolve,calls=0;const deferred=new Promise(r=>resolve=r);const originalDocument=globalThis.document;globalThis.document={querySelector:()=>null};const fetch=mock.method(globalThis,'fetch',async()=>{calls++;return deferred});

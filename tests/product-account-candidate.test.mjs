@@ -10,10 +10,10 @@ const endpoint=base+'/functions/v1/adiguncyberspace-accounts';
 const read=path=>fs.readFile(new URL('../'+path,import.meta.url),'utf8');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const post=(handler,body)=>handler(new Request(endpoint,{method:'POST',headers:{Origin:PRODUCT_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify(body)}));
-test('hardened core, opaque transport and unchanged SQL preserve exact reviewed product-owned source',async()=>{
+test('identity candidate core and opaque transport are pinned; original account SQL remains unchanged',async()=>{
  for(const [path,expected]of [
- ['supabase/functions/adiguncyberspace-accounts/account-core.mjs','d99ad61da97c5b23fd01f82d1794c9f2579f2cc646f38748af926ae2c4bbd337'],
- ['supabase/functions/adiguncyberspace-accounts/edge-transport.mjs','66b276df28e74757d72535c3c156b38a30c6d3c9cc438a7c0a7b68d6dea5f5a5'],
+ ['supabase/functions/adiguncyberspace-accounts/account-core.mjs','a8dc8dbb796c74670e092b1e460aa408a422bdf61b6bcc85171be82958eaafcb'],
+ ['supabase/functions/adiguncyberspace-accounts/edge-transport.mjs','13c131a8b3339659844077944ff9d3a6a1ba2dbf18b8c6eacba4be5912030a58'],
  ['supabase/migrations/20261213000200_adiguncyberspace_product_accounts.sql','6c863141501c058011fe27245e71e43337a1a0dadc7b18bdf6855bcea7993f2c']])
   assert.equal(hash((await read(path)).replaceAll('adiguncyberspace','adigunoscilloscope')),expected);
 });

@@ -1,3 +1,4 @@
+import {confirmedMember,projectOperation,validUserId} from './project-store.mjs';
 const providerOrigin = 'https://fqcbfnktdvqojyezxeis.supabase.co';
 const productOrigin = 'https://adiguncyberspace.hephzibahbehulah.com';
 const cookieName = "__Host-adiguncyberspace-account";
@@ -41,8 +42,21 @@ async function handleRequest(request, env, origin) {
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
     if (body?.step === "guest") return await guestTrial(body, request, env);
-    if (body?.step === "sign-out")
+    if(body?.step === "projects"){
+      if(env.PRIVATE_STORAGE_ENABLED!==true)return reply(503,{error:"private-storage-unavailable"});
+      const member=await open(env,readCookie(request,sessionCookieName));
+      if(member?.kind!=="session"||member.expiresAt<=Date.now())return reply(401,{error:"private-session-required"});
+      const result=await projectOperation(body,member,{provider:(...args)=>provider(env,...args),rpc:(...args)=>rpc(env,...args),proof:env.ACCOUNT_RPC_PROOF});
+      return reply(result.status,result.body);
+    }
+    if (body?.step === "sign-out"){
+      const member=await open(env,readCookie(request,sessionCookieName));
+      if(member?.userId&&member.accessToken){
+        const revoked=await provider(env,"/auth/v1/logout?scope=local",{},member.accessToken);
+        if(!revoked.ok&&![401,403].includes(revoked.status))return reply(503,{error:"private-sign-out-unavailable"});
+      }
       return reply(200, { step: "signed-out" }, cookie("", 0, sessionCookieName));
+    }
     if (body?.step === "begin") {
       return await begin(body, env, origin);
     }
@@ -66,8 +80,11 @@ function readCookie(request, name) {
 async function guestTrial(body, request, env) {
   const session = await open(env, readCookie(request, sessionCookieName));
   const now = Date.now();
-  if (session?.kind === "session" && session.expiresAt > now)
-    return reply(200, { step: "signed-in", expiresAt: session.expiresAt, serverNow: now, remainingMs: session.expiresAt - now });
+  if (session?.kind === "session" && session.expiresAt > now){
+    // Legacy entitlement tickets stay valid but cannot identify a private project owner.
+    const member=session.userId?await confirmedMember(session,{provider:(...args)=>provider(env,...args),rpc:(...args)=>rpc(env,...args)}):null;
+    return reply(200,{step:"signed-in",expiresAt:session.expiresAt,serverNow:now,remainingMs:session.expiresAt-now,userId:member?.id||null,privateSessionReady:!!member,privateStorageReady:!!member&&env.PRIVATE_STORAGE_ENABLED===true});
+  }
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
   if (!env.GUEST_TRIALS) return reply(503, { error: "account-unavailable" });
@@ -186,8 +203,8 @@ async function verify(body, request, env, origin) {
     return reply(401, { error: "invalid-or-expired-email-code" });
   const session = await checked.json();
   if (
-    !session?.access_token ||
-    !session.refresh_token ||
+    typeof session?.access_token !== "string" || !session.access_token || session.access_token.length>6000 ||
+    typeof session.refresh_token !== "string" || !session.refresh_token ||
     !session.user?.email_confirmed_at ||
     session.user.is_anonymous ||
     session.user.email?.toLowerCase() !== challenge.email
@@ -222,8 +239,10 @@ async function verify(body, request, env, origin) {
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
   const serverNow = Date.now();
   const expiresAt = serverNow + sessionAge * 1000;
-  const sessionValue = await seal(env, {kind: "session", expiresAt});
-  return reply(200, {step: "signed-in", expiresAt, serverNow, remainingMs: sessionAge * 1000}, [
+  const userId=validUserId(session.user.id)?session.user.id:null;
+  if(!userId)return reply(503,{error:"account-unavailable"});
+  const sessionValue = await seal(env, {kind:"session",expiresAt,userId,accessToken:session.access_token});
+  return reply(200, {step:"signed-in",expiresAt,serverNow,remainingMs:sessionAge*1000,userId,privateSessionReady:true,privateStorageReady:env.PRIVATE_STORAGE_ENABLED===true}, [
     cleared,
     cookie(sessionValue, sessionAge, sessionCookieName),
   ]);
@@ -237,7 +256,7 @@ function provider(env, path, data, token, schema) {
   if (token) headers.Authorization = "Bearer " + token;
   if (schema) headers["Content-Profile"] = schema;
   return fetch(new URL(path, env.SUPABASE_URL), {
-    method: "POST",
+    method: data===undefined?"GET":"POST",
     headers,
     body: JSON.stringify(data),
     redirect: "error",
@@ -320,7 +339,7 @@ async function seal(env, data) {
 }
 
 async function open(env, value) {
-  if (!value || !/^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1024}$/.test(value))
+  if (!value || !/^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,8192}$/.test(value))
     return null;
   try {
     const [iv, ciphertext] = value.split(".");
