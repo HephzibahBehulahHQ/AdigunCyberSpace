@@ -68,6 +68,7 @@ jobs:
           node tests/browser/product-account-popup.cjs
           node tests/browser/private-progress-profile.cjs
           node tests/browser/guest-continuity-isolation.cjs
+          node tests/browser/progress-native-file.cjs
           node tests/browser/native-entry-gate.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
