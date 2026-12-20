@@ -1,10 +1,10 @@
 {
-  "digest": "3649beef61deb9f8",
+  "digest": "49bb8c5c90cded76",
   "sha256": {
-    "app.js": "c5055603df2bcc4142261f70e76e3ae88d9012f1947d22b2f926c43068ba806a",
-    "data.json": "2acee3c5e0daab1666a5088f98d39bb2d2797c144554fca73ab7450e789aadaa",
+    "app.js": "8b6abd188046a7bf73f55198b7c9c82db2ad01f438b8d6cab19e22d1a37fd5ad",
+    "data.json": "1f009c7d5b17f9ed7dbe2dc61d1b3d5f08c915366a9f99e08af089579c4b2118",
     "embed-bridge.js": "e8f3108c4a1bed9ea67022bcf0725230ea8f346a632e088d6ffc1fbb98ad6124",
-    "guided-learning.js": "5fc8346800a07050fd8b11e7ebfc19af7338dd95a0a929ed57d0740c80ac8065",
+    "guided-learning.js": "8c27d63fbe9f1cb366691c6f37e09e7eba806587c8882ca9c52b8143bcae441f",
     "icon-192.png": "6ea671797e4939a905184ebd72a0337f54c167e407f7e69c5b2ccbf3fe83a555",
     "icon-512.png": "3a362acec31523fff927f2260d9287429759e760cfb6278eff14df590c3cc93e",
     "icon.svg": "adcd5a63086f0527b3d8f1296c229e94f7014d8b2b4b9075886690e45f68b6c3",
@@ -12,7 +12,7 @@
     "manifest.webmanifest": "c86d8d3b1b0107d6e3a2a8cf28aca9b8820d9a97a0edd27afc8f4071f0561352",
     "native-entry-policy.js": "fd8f30a868df139c9702be678380454256ce65522e3ae49ca600b932bc9f8c67",
     "network_lab.py": "d3c8e47c4c2166a4e8634597970302b81eb0dd0bf5736b06bcc2311b798d3d64",
-    "progress-ownership.js": "39faa93248dfc9374002ceb726ca6962fa0440156f978763ea8af3cba20e5a2f",
+    "progress-ownership.js": "7acd45fcba874a85cfc99b988ed2fd7f989fa1921aa137b3d9d9ccfe0e007c7c",
     "python-engine.js": "4f72f5f3530959d9674b5800888e0f4096412f974c3b8be719d9d22f3d1a9c5f",
     "runtime/LICENSE-pyodide.txt": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
     "runtime/LICENSE-python.txt": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
@@ -28,7 +28,7 @@
     "start.js": "b505c5e025565837729e7dd2cd444a882c81df88593f8717dac5d0c037396f2e",
     "style.css": "903cf02ad9a072ff5b6c50a2911cdbd42db0bcb888b8b8181c50817bcd561f21",
     "workbench.css": "1d357610cac61d8ef6df9988fec9f91cc492eb9c078fe95564e644772804b866",
-    "workbench.js": "e96568c6c46546d23e02b03fa671775a0a8571d8ee9ab244b65d1193efaf5d64",
-    "sw.js": "4b35f6466bac41e71ffe059aefe73e7dfbd963c8394ed0523e8ce7e28700a3d9"
+    "workbench.js": "841a6a05c5c376cdce7f7c0043f45b82087ac47bcbbb4190db63ecc2337745b4",
+    "sw.js": "b5844cabfa41f1dea4bc88e7607005d3b089e6de5f2da5ca4a13e0d0ec655604"
   }
 }

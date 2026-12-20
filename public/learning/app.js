@@ -1,6 +1,6 @@
 import {nativeEntryPolicy,nativeEntryContext,ownedStudioURL} from './native-entry-policy.js';
-import {createOwnerDevice,ownerEpoch} from './progress-ownership.js';
-const {read:readDevice,write:writeDevice}=createOwnerDevice();
+import {createNativeOwnerDevice,ownerEpoch} from './progress-ownership.js';
+const {read:readDevice,write:writeDevice}=createNativeOwnerDevice();
 import {caseWorkspace,networkWorkspace,caseSummary} from './workbench.js';
 import {mountGuidedLearning} from './guided-learning.js';
 const root=document.querySelector('main');

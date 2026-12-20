@@ -1,5 +1,5 @@
-import {createOwnerDevice} from './progress-ownership.js';
-const {read:readDevice,write:writeDevice}=createOwnerDevice();
+import {createNativeOwnerDevice} from './progress-ownership.js';
+const {read:readDevice,write:writeDevice}=createNativeOwnerDevice();
 // Original browser curriculum. Examples are fictional; no tool commands or evidence are uploaded.
 export const COURSES = [
   {id:'evidence-first',title:'Evidence before conclusions',description:'Turn an observation into a defensible finding.',lessons:[

@@ -1,4 +1,4 @@
-import {bindGuestContinuity,rotateGuestContinuity} from './progress-ownership.js';
+import {bindGuestContinuity,rotateGuestContinuity,currentGuestScope} from './progress-ownership.js';
 const ENDPOINT='https://fqcbfnktdvqojyezxeis.supabase.co/functions/v1/adiguncyberspace-accounts';
 const KEY='adiguncyberspace-account-v1',INSTALL='adiguncyberspace-installation-v1';
 let state={signedIn:false,userId:null,privateStorageReady:false,remainingMs:0,ready:false},tickets={},deadline=0,flight=null,accountDialog,opener,pendingMode=null,requestBusy=false,screen='sign-in',lastMessage='',reauth=false,accountEpoch=0,activeController=null,wallDeadline=0,mounted=false;
@@ -54,8 +54,11 @@ export async function accountRequest(body){
   if(result.step==='verify'){pendingMode=body.mode;store()}
   if(result.step==='signed-in'||result.step==='guest'){
    const id=result.privateSessionReady&&/^[0-9a-f-]{36}$/i.test(result.userId||'')?result.userId.toLowerCase():null,changed=id!==state.userId;
-   if(changed)accountEpoch++;const duration=Math.max(0,(Number(result.remainingMs)||0)-(performance.now()-started));state={ready:true,signedIn:result.step==='signed-in',privateStorageReady:result.privateStorageReady===true,userId:id,remainingMs:duration};deadline=performance.now()+duration;wallDeadline=Date.now()+duration;
-   if(id)try{bindGuestContinuity(id)}catch{/* Unknown guest ownership remains quarantined; no draft is loaded or claimed. */}
+   if(changed){accountEpoch++;state={ready:false,signedIn:false,userId:null,privateStorageReady:false,remainingMs:0};deadline=wallDeadline=0;notify('owner-changing')}
+   const claimEpoch=accountEpoch;
+   if(id&&body.step==='verify'&&result.step==='signed-in')try{await bindGuestContinuity(id,{isCurrent:()=>accountEpoch===claimEpoch&&generation+Number(changed)===accountEpoch&&!controller.signal.aborted})}catch{/* Failed or unsupported claims quarantine original bytes; never auto-adopt. */}
+   if(accountEpoch!==claimEpoch||controller.signal.aborted)throw Error('Account changed during guest ownership check.');
+   const duration=Math.max(0,(Number(result.remainingMs)||0)-(performance.now()-started));state={ready:true,signedIn:result.step==='signed-in',privateStorageReady:result.privateStorageReady===true,userId:id,remainingMs:duration};deadline=performance.now()+duration;wallDeadline=Date.now()+duration;
    notify(changed?'owner-changed':'validated');
   }
   if(result.step==='signed-out'){accountEpoch++;state={ready:true,signedIn:false,userId:null,privateStorageReady:false,remainingMs:0};deadline=wallDeadline=0;pendingMode=null;delete tickets.challenge;delete tickets.session;store();rotateGuestContinuity();notify('sign-out')}
@@ -65,7 +68,7 @@ export async function accountRequest(body){
 export function studioAccess(){return state.ready&&remaining()>0}
 export const accountStatus=()=>({...state,remainingMs:remaining(),epoch:accountEpoch});
 async function start(){let installation=localStorage.getItem(INSTALL);if(!installation){installation=crypto.randomUUID();localStorage.setItem(INSTALL,installation)}return accountRequest({step:'guest',allowStart:true,installationId:installation})}
-export function mountAccounts(){if(mounted)return;mounted=true;window.CyberSpaceAccount={start,canAccess:studioAccess,getOwner:()=>state.signedIn&&studioAccess()?state.userId||null:null,getEpoch:()=>accountEpoch,check:()=>revalidateAuthority()};flight=accountRequest({step:'guest',allowStart:false}).catch(()=>{state.ready=true;notify('unverified')});let ended=false;
+export function mountAccounts(){if(mounted)return;mounted=true;window.CyberSpaceAccount={start,canAccess:studioAccess,getOwner:()=>state.signedIn&&studioAccess()?state.userId||null:null,getEpoch:()=>accountEpoch,getGuestScope:()=>currentGuestScope(),check:()=>revalidateAuthority()};flight=accountRequest({step:'guest',allowStart:false}).catch(()=>{state.ready=true;notify('unverified')});let ended=false;
  addEventListener('storage',event=>{if(event.key===KEY&&savedTickets().session!==tickets.session)revalidateAuthority('external-session')});
  addEventListener('pagehide',()=>cancelAuthority('revalidating'));
  addEventListener('pageshow',event=>{if(event.persisted)revalidateAuthority()});

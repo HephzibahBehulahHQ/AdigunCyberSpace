@@ -67,6 +67,7 @@ jobs:
           export CYBER_ACCOUNT_TEST_ORIGIN="http://127.0.0.1:33461"
           node tests/browser/product-account-popup.cjs
           node tests/browser/private-progress-profile.cjs
+          node tests/browser/guest-continuity-isolation.cjs
           node tests/browser/native-entry-gate.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
