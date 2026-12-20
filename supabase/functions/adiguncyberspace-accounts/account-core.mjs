@@ -1,4 +1,4 @@
-import {confirmedMember,projectOperation,validUserId} from './project-store.mjs';
+import {confirmedMember,projectOperation,validUserId,providerDeadline} from './project-store.mjs';
 const providerOrigin = 'https://fqcbfnktdvqojyezxeis.supabase.co';
 const productOrigin = 'https://adiguncyberspace.hephzibahbehulah.com';
 const cookieName = "__Host-adiguncyberspace-account";
@@ -63,8 +63,8 @@ async function handleRequest(request, env, origin) {
     if (body?.step === "verify")
       return await verify(body, request, env, origin);
     return reply(400, { error: "invalid-request" });
-  } catch {
-    return reply(503, { error: "account-unavailable" });
+  } catch(error) {
+    return reply(error?.status===429?429:503,{error:error?.status===429?'wait-and-retry':'account-unavailable'},undefined,error?.retryAfter);
   }
 }
 
@@ -83,7 +83,9 @@ async function guestTrial(body, request, env) {
   if (session?.kind === "session" && session.expiresAt > now){
     // Legacy entitlement tickets stay valid but cannot identify a private project owner.
     const member=session.userId?await confirmedMember(session,{provider:(...args)=>provider(env,...args),rpc:(...args)=>rpc(env,...args)}):null;
-    return reply(200,{step:"signed-in",expiresAt:session.expiresAt,serverNow:now,remainingMs:session.expiresAt-now,userId:member?.id||null,privateSessionReady:!!member,privateStorageReady:!!member&&env.PRIVATE_STORAGE_ENABLED===true});
+    const expiresAt=session.userId?Math.min(session.expiresAt,providerDeadline(session)):session.expiresAt;
+    if(session.userId&&(!member||!Number.isSafeInteger(expiresAt)||expiresAt<=now))return reply(401,{error:'private-session-expired'},cookie('',0,sessionCookieName));
+    return reply(200,{step:"signed-in",expiresAt,serverNow:now,remainingMs:expiresAt-now,userId:member?.id||null,privateSessionReady:!!member,privateStorageReady:!!member&&env.PRIVATE_STORAGE_ENABLED===true});
   }
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
@@ -238,13 +240,15 @@ async function verify(body, request, env, origin) {
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
   const serverNow = Date.now();
-  const expiresAt = serverNow + sessionAge * 1000;
+  const providerExpiresAt=Number.isSafeInteger(session.expires_at)?session.expires_at*1000:NaN;
+  if(!Number.isSafeInteger(providerExpiresAt)||providerExpiresAt<=serverNow)return reply(401,{error:'private-session-expired'},[cleared,cookie('',0,sessionCookieName)]);
+  const expiresAt = Math.min(serverNow + sessionAge * 1000,providerExpiresAt);
   const userId=validUserId(session.user.id)?session.user.id:null;
   if(!userId)return reply(503,{error:"account-unavailable"});
-  const sessionValue = await seal(env, {kind:"session",expiresAt,userId,accessToken:session.access_token});
-  return reply(200, {step:"signed-in",expiresAt,serverNow,remainingMs:sessionAge*1000,userId,privateSessionReady:true,privateStorageReady:env.PRIVATE_STORAGE_ENABLED===true}, [
+  const sessionValue = await seal(env, {kind:"session",expiresAt,providerExpiresAt,userId,accessToken:session.access_token});
+  return reply(200, {step:"signed-in",expiresAt,serverNow,remainingMs:expiresAt-serverNow,userId,privateSessionReady:true,privateStorageReady:env.PRIVATE_STORAGE_ENABLED===true}, [
     cleared,
-    cookie(sessionValue, sessionAge, sessionCookieName),
+    cookie(sessionValue, Math.floor((expiresAt-serverNow)/1000), sessionCookieName),
   ]);
 }
 
@@ -282,11 +286,12 @@ async function rpc(env, name, data, token) {
   return allowed;
 }
 
-function reply(status, payload, setCookie) {
+function reply(status, payload, setCookie,retryAfter) {
   const headers = new Headers({
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
   });
+  if(retryAfter)headers.set('Retry-After',retryAfter);
   for (const value of [setCookie].flat().filter(Boolean))
     headers.append("Set-Cookie", value);
   return Response.json(payload, { status, headers });

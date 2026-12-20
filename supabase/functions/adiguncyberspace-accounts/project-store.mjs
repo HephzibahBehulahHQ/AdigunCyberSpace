@@ -1,13 +1,14 @@
 // Product-local private progress API. Provider JWT stays inside the sealed server envelope.
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export const validUserId=value=>typeof value==='string'&&UUID.test(value);
+export function providerDeadline(member){if(Number.isSafeInteger(member?.providerExpiresAt))return member.providerExpiresAt;try{const pieces=member.accessToken.split('.');if(pieces.length!==3)return NaN;const exp=JSON.parse(atob(pieces[1].replace(/-/g,'+').replace(/_/g,'/'))).exp;return Number.isSafeInteger(exp)&&Number.isSafeInteger(exp*1000)?exp*1000:NaN;}catch{return NaN;}}
 export async function confirmedMember(member,{provider}){
  if(!validUserId(member?.userId)||typeof member.accessToken!=='string'||member.accessToken.length>6000)return null;
  const response=await provider('/auth/v1/user',undefined,member.accessToken);
- if(!response.ok)return null;const user=await response.json();
+ if(response.status===429||response.status>=500)throw Object.assign(Error('identity-service-unavailable'),{status:response.status,retryAfter:response.headers.get('Retry-After')});if(!response.ok)return null;const user=await response.json();
  if(user.id!==member.userId||!user.email_confirmed_at||user.is_anonymous)return null;
  const verified=await provider('/rest/v1/rpc/adiguncyberspace_has_verified_product_session',{},member.accessToken,'public');
- if(!verified.ok||await verified.json()!==true)return null;
+ if(verified.status===429||verified.status>=500)throw Object.assign(Error('identity-service-unavailable'),{status:verified.status,retryAfter:verified.headers.get('Retry-After')});if(!verified.ok||await verified.json()!==true)return null;
  return {id:member.userId,token:member.accessToken};
 }
 export async function projectOperation(body,member,services){
