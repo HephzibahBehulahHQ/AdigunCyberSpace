@@ -39,7 +39,7 @@ jobs:
           python-version: "3.12"
       - name: Rebuild independent learning bundle
         run: |
-          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python -m pip install --disable-pip-version-check -r learning-source/requirements-app-build.txt
           python learning-source/core/build_app.py --out public/learning
           python scripts/build-catalogue.py
           python scripts/package-home-lab.py
