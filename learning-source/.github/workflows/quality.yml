@@ -22,7 +22,7 @@ jobs:
       - name: Compile Python files
         run: python -m compileall -q app core learning quizzes games labs links tools menu54.py toolhub.py
       - name: Install app-build test dependency
-        run: python -m pip install Pillow==12.1.1
+        run: python -m pip install -r learning-source/requirements-app-build.txt
       - name: Audit primary menu numbering and dispatch
         run: python core/menu_audit.py --strict
       - name: Check menu key-map reproducibility and literal menu contracts

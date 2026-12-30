@@ -27,7 +27,7 @@ This is a static educational application. The trial controls access through its 
 Build from this checkout:
 
 ```sh
-python -m pip install Pillow==11.3.0
+python -m pip install -r learning-source/requirements-app-build.txt
 python learning-source/core/build_app.py --out public/learning
 python scripts/build-catalogue.py
 node --test tests/*.test.mjs
