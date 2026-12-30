@@ -1,10 +1,26 @@
 {
-  "name":"Hephzibah Behulah | Engineering Systems Lab",
-  "short_name":"Engineering Systems",
-  "start_url":"/",
-  "display":"standalone",
-  "background_color":"#08090b",
-  "theme_color":"#08090b",
-  "description":"Interactive Engineering Systems Lab connecting engineering, cybersecurity, data and web development.",
-  "lang":"en"
+  "name": "AdigunCyberSpace · Engineering Systems Lab",
+  "short_name": "CyberSpace",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090B",
+  "theme_color": "#08090B",
+  "description": "Interactive engineering, cybersecurity, networking, Python and data learning tools.",
+  "lang": "en",
+  "id": "/",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "./app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
