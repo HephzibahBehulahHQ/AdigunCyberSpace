@@ -146,7 +146,9 @@ class CaseWorkbenchTests(unittest.TestCase):
             root=Path(tmp);target=root/'sample.txt';target.write_text('fictional lab sample')
             rules=root/'rules.yar';rules.write_text('rule lab { condition: true }')
             argv=plan('yara',target,rules)
-            self.assertEqual(argv,['yara','--timeout=60',str(rules),str(target)])
+            self.assertEqual(argv[:2],['yara','--timeout=60'])
+            self.assertEqual(Path(argv[2]),rules.resolve())
+            self.assertEqual(Path(argv[3]),target.resolve())
             with self.assertRaises(ValueError):plan('yara',target)
             s=CaseStore(PersonalStore(root/'state'));c=s.create('Case','Lab');revision=c['revision']
             with patch.object(s.store,'save',side_effect=OSError('disk unavailable')):
